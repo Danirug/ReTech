@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.retech.retech.controller.InvoiceViewController"
+            prefWidth="680" prefHeight="760">
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="invoice-scroll">
+            <!-- Everything inside invoiceContent is what gets printed. -->
+            <VBox fx:id="invoiceContent" styleClass="invoice" spacing="14" maxWidth="620">
+                <padding>
+                    <Insets top="28" right="32" bottom="28" left="32"/>
+                </padding>
+
+                <!-- Header -->
+                <HBox alignment="TOP_LEFT">
+                    <VBox spacing="2">
+                        <Label text="ReTech" styleClass="invoice-brand"/>
+                        <Label text="Electronic Device Repair &amp; Service Center"/>
+                        <Label text="No. 25, Sample Road, Colombo  |  011 000 0000" styleClass="hint-label"/>
+                    </VBox>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <VBox spacing="2" alignment="TOP_RIGHT">
+                        <Label text="INVOICE" styleClass="invoice-title"/>
+                        <Label fx:id="invoiceIdLabel" styleClass="field-label"/>
+                        <Label fx:id="dateLabel"/>
+                    </VBox>
+                </HBox>
+                <Separator/>
+
+                <!-- Customer and repair -->
+                <GridPane hgap="12" vgap="5">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="110"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+                    <Label text="Customer" styleClass="field-label" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <Label fx:id="customerNameLabel" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                    <Label text="Contact" styleClass="field-label" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <Label fx:id="customerContactLabel" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                    <Label text="Repair ID" styleClass="field-label" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <Label fx:id="repairIdLabel" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                    <Label text="Device" styleClass="field-label" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                    <Label fx:id="deviceLabel" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                    <Label text="Serial No." styleClass="field-label" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                    <Label fx:id="serialLabel" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                    <Label text="Technician" styleClass="field-label" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                    <Label fx:id="technicianLabel" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+                    <Label text="Reported Fault" styleClass="field-label" GridPane.rowIndex="6" GridPane.columnIndex="0"
+                           GridPane.valignment="TOP"/>
+                    <Label fx:id="faultLabel" wrapText="true" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+                    <Label text="Diagnosis" styleClass="field-label" GridPane.rowIndex="7" GridPane.columnIndex="0"
+                           GridPane.valignment="TOP"/>
+                    <Label fx:id="diagnosisLabel" wrapText="true" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+                </GridPane>
+                <Separator/>
+
+                <!-- Parts (rows added by the controller) -->
+                <Label text="Spare Parts Used" styleClass="card-title"/>
+                <GridPane fx:id="partsGrid" hgap="12" vgap="5">
+                    <columnConstraints>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                        <ColumnConstraints minWidth="40"/>
+                        <ColumnConstraints minWidth="100"/>
+                        <ColumnConstraints minWidth="100"/>
+                    </columnConstraints>
+                    <Label text="Part" styleClass="field-label" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <Label text="Qty" styleClass="field-label" GridPane.rowIndex="0" GridPane.columnIndex="1"
+                           GridPane.halignment="RIGHT"/>
+                    <Label text="Unit Price" styleClass="field-label" GridPane.rowIndex="0" GridPane.columnIndex="2"
+                           GridPane.halignment="RIGHT"/>
+                    <Label text="Line Total" styleClass="field-label" GridPane.rowIndex="0" GridPane.columnIndex="3"
+                           GridPane.halignment="RIGHT"/>
+                </GridPane>
+                <Separator/>
+
+                <!-- Totals and payment -->
+                <GridPane hgap="12" vgap="5">
+                    <columnConstraints>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                        <ColumnConstraints minWidth="140"/>
+                        <ColumnConstraints minWidth="130"/>
+                    </columnConstraints>
+                    <Label text="Parts Total" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                    <Label fx:id="partsTotalLabel" GridPane.rowIndex="0" GridPane.columnIndex="2" GridPane.halignment="RIGHT"/>
+                    <Label text="Service Charge" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                    <Label fx:id="serviceChargeLabel" GridPane.rowIndex="1" GridPane.columnIndex="2" GridPane.halignment="RIGHT"/>
+                    <Label text="Grand Total" styleClass="invoice-total" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                    <Label fx:id="grandTotalLabel" styleClass="invoice-total" GridPane.rowIndex="2" GridPane.columnIndex="2"
+                           GridPane.halignment="RIGHT"/>
+                    <Label text="Payment Method" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                    <Label fx:id="paymentMethodLabel" GridPane.rowIndex="3" GridPane.columnIndex="2" GridPane.halignment="RIGHT"/>
+                    <Label text="Amount Paid" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                    <Label fx:id="amountPaidLabel" GridPane.rowIndex="4" GridPane.columnIndex="2" GridPane.halignment="RIGHT"/>
+                    <Label text="Change" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+                    <Label fx:id="changeLabel" GridPane.rowIndex="5" GridPane.columnIndex="2" GridPane.halignment="RIGHT"/>
+                </GridPane>
+                <Separator/>
+                <Label text="PAID IN FULL - Thank you for choosing ReTech." styleClass="hint-label"/>
+            </VBox>
+        </ScrollPane>
+    </center>
+    <bottom>
+        <HBox spacing="10" alignment="CENTER_RIGHT">
+            <padding>
+                <Insets top="10" right="16" bottom="12" left="16"/>
+            </padding>
+            <Button text="Print" onAction="#handlePrint" styleClass="btn-primary" prefWidth="100"/>
+            <Button text="Close" onAction="#handleClose" styleClass="btn-secondary" prefWidth="100"/>
+        </HBox>
+    </bottom>
+</BorderPane>

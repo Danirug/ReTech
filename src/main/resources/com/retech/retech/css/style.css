@@ -296,3 +296,41 @@
     -fx-font-weight: bold;
     -fx-text-fill: -rt-primary;
 }
+
+/* ---------- Invoice & payment ---------- */
+
+.paid-label {
+    -fx-text-fill: #1e8449;
+    -fx-font-weight: bold;
+}
+
+.unpaid-label {
+    -fx-text-fill: #b9770e;
+    -fx-font-weight: bold;
+}
+
+.invoice-scroll,
+.invoice-scroll > .viewport {
+    -fx-background-color: #e9ecef;
+}
+
+.invoice {
+    -fx-background-color: white;
+}
+
+.invoice-brand {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -rt-primary;
+}
+
+.invoice-title {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+}
+
+.invoice-total {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}

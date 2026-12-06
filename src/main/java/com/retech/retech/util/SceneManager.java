@@ -28,11 +28,28 @@ public final class SceneManager {
     /** Replaces the whole window content with the given FXML file, e.g. "login.fxml". */
     public static void switchScene(String fxmlFile, String title) throws IOException {
         Scene scene = new Scene(loadView(fxmlFile));
-        scene.getStylesheets().add(SceneManager.class.getResource(STYLESHEET).toExternalForm());
+        applyStylesheet(scene);
         primaryStage.setTitle(title);
         primaryStage.setScene(scene);
         primaryStage.sizeToScene();
         primaryStage.centerOnScreen();
+    }
+
+    public static Stage getPrimaryStage() {
+        return primaryStage;
+    }
+
+    public static void applyStylesheet(Scene scene) {
+        scene.getStylesheets().add(SceneManager.class.getResource(STYLESHEET).toExternalForm());
+    }
+
+    /** Creates a loader for a view, for when the caller needs the controller object (e.g. to pass data). */
+    public static FXMLLoader createLoader(String fxmlFile) throws IOException {
+        URL url = SceneManager.class.getResource(VIEW_PATH + fxmlFile);
+        if (url == null) {
+            throw new IOException("View not found: " + fxmlFile);
+        }
+        return new FXMLLoader(url);
     }
 
     public static boolean hasView(String fxmlFile) {
@@ -40,10 +57,6 @@ public final class SceneManager {
     }
 
     public static Parent loadView(String fxmlFile) throws IOException {
-        URL url = SceneManager.class.getResource(VIEW_PATH + fxmlFile);
-        if (url == null) {
-            throw new IOException("View not found: " + fxmlFile);
-        }
-        return FXMLLoader.load(url);
+        return createLoader(fxmlFile).load();
     }
 }

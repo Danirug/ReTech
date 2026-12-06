@@ -9,6 +9,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 /**
  * Database access for the customers table.
@@ -35,6 +36,25 @@ public class CustomerDAO {
             }
         }
         return customers;
+    }
+
+    public Optional<Customer> findById(String customerId) throws SQLException {
+        String sql = "SELECT customer_id, full_name, email, phone, address FROM customers WHERE customer_id = ?";
+        try (Connection connection = DBConnection.getConnection();
+             PreparedStatement ps = connection.prepareStatement(sql)) {
+            ps.setString(1, customerId);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return Optional.of(new Customer(
+                            rs.getString("customer_id"),
+                            rs.getString("full_name"),
+                            rs.getString("email"),
+                            rs.getString("phone"),
+                            rs.getString("address")));
+                }
+                return Optional.empty();
+            }
+        }
     }
 
     public void insert(Customer customer) throws SQLException {
