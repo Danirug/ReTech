@@ -1,11 +1,84 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.chart.PieChart?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<!-- Summary cards, recent repairs and status summary are added in step 10. -->
-<VBox xmlns:fx="http://javafx.com/fxml" spacing="8">
-    <Label text="Welcome to ReTech" styleClass="page-heading"/>
-    <Label text="Use the sidebar to manage customers, repairs, spare parts and invoices."
-           styleClass="page-subheading"/>
+<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="com.retech.retech.controller.DashboardController"
+      spacing="16">
+
+    <VBox spacing="2">
+        <Label fx:id="welcomeLabel" styleClass="page-heading"/>
+        <Label fx:id="dateLabel" styleClass="page-subheading"/>
+    </VBox>
+
+    <!-- Summary cards -->
+    <HBox spacing="14">
+        <VBox styleClass="card, stat-card" HBox.hgrow="ALWAYS">
+            <Label text="Total Customers" styleClass="stat-label"/>
+            <Label fx:id="totalCustomersLabel" styleClass="stat-value"/>
+        </VBox>
+        <VBox styleClass="card, stat-card" HBox.hgrow="ALWAYS">
+            <Label text="Active Repairs" styleClass="stat-label"/>
+            <Label fx:id="activeRepairsLabel" styleClass="stat-value"/>
+        </VBox>
+        <VBox styleClass="card, stat-card" HBox.hgrow="ALWAYS">
+            <Label text="Ready for Collection" styleClass="stat-label"/>
+            <Label fx:id="readyLabel" styleClass="stat-value"/>
+        </VBox>
+        <VBox fx:id="lowStockCard" styleClass="card, stat-card" HBox.hgrow="ALWAYS">
+            <Label text="Low-Stock Parts" styleClass="stat-label"/>
+            <Label fx:id="lowStockLabel" styleClass="stat-value"/>
+        </VBox>
+        <VBox styleClass="card, stat-card" HBox.hgrow="ALWAYS">
+            <Label text="Today's Revenue" styleClass="stat-label"/>
+            <Label fx:id="todayRevenueLabel" styleClass="stat-value"/>
+        </VBox>
+    </HBox>
+
+    <HBox spacing="16" VBox.vgrow="ALWAYS">
+        <!-- Recent repair requests -->
+        <VBox styleClass="card" spacing="10" HBox.hgrow="ALWAYS">
+            <Label text="Recent Repair Requests" styleClass="card-title"/>
+            <TableView fx:id="recentTable" VBox.vgrow="ALWAYS">
+                <placeholder>
+                    <Label text="No repairs registered yet."/>
+                </placeholder>
+                <columnResizePolicy>
+                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN"/>
+                </columnResizePolicy>
+                <columns>
+                    <TableColumn text="Repair ID" prefWidth="75">
+                        <cellValueFactory><PropertyValueFactory property="repairId"/></cellValueFactory>
+                    </TableColumn>
+                    <TableColumn text="Customer" prefWidth="130">
+                        <cellValueFactory><PropertyValueFactory property="customerName"/></cellValueFactory>
+                    </TableColumn>
+                    <TableColumn text="Device" prefWidth="170">
+                        <cellValueFactory><PropertyValueFactory property="device"/></cellValueFactory>
+                    </TableColumn>
+                    <TableColumn text="Received" prefWidth="90">
+                        <cellValueFactory><PropertyValueFactory property="receivedDate"/></cellValueFactory>
+                    </TableColumn>
+                    <TableColumn fx:id="recentStatusColumn" text="Status" prefWidth="140">
+                        <cellValueFactory><PropertyValueFactory property="status"/></cellValueFactory>
+                    </TableColumn>
+                </columns>
+            </TableView>
+        </VBox>
+
+        <!-- Repair status summary -->
+        <VBox styleClass="card" spacing="6" prefWidth="360" minWidth="300">
+            <Label text="Repair Status Summary" styleClass="card-title"/>
+            <StackPane VBox.vgrow="ALWAYS">
+                <PieChart fx:id="statusChart" legendVisible="false" labelsVisible="true" animated="false"/>
+                <Label fx:id="noRepairsLabel" text="No repairs yet." styleClass="page-subheading" visible="false"/>
+            </StackPane>
+        </VBox>
+    </HBox>
 </VBox>

@@ -366,3 +366,12 @@
     -fx-background-insets: 0;
     -fx-padding: 0;
 }
+
+/* Low-stock dashboard card when at least one part needs reordering. */
+.stat-card-warning {
+    -fx-background-color: #fdecea;
+}
+
+.stat-card-warning .stat-value {
+    -fx-text-fill: #c0392b;
+}
