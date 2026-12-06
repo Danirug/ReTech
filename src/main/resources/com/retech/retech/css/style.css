@@ -100,6 +100,39 @@
     -fx-font-size: 14px;
 }
 
+/* ---------- Cards and forms ---------- */
+
+.card {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-padding: 18;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.08), 8, 0, 0, 2);
+}
+
+.card-title {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+}
+
+.read-only-field {
+    -fx-background-color: #eef1f4;
+    -fx-text-fill: #34495e;
+    -fx-font-weight: bold;
+}
+
+.btn-danger {
+    -fx-background-color: -rt-danger;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 5;
+    -fx-cursor: hand;
+}
+
+.btn-danger:hover {
+    -fx-background-color: #a93226;
+}
+
 /* ---------- Sidebar ---------- */
 
 .sidebar {
