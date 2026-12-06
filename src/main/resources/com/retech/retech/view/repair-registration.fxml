@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="com.retech.retech.controller.RepairRegistrationController"
+      spacing="16">
+
+    <VBox styleClass="card" spacing="14">
+        <Label text="Device Intake" styleClass="card-title"/>
+
+        <GridPane hgap="12" vgap="12">
+            <columnConstraints>
+                <ColumnConstraints minWidth="150"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+                <ColumnConstraints minWidth="150"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+            </columnConstraints>
+
+            <!-- Repair -->
+            <Label text="Repair ID" styleClass="field-label" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="repairIdField" editable="false" focusTraversable="false" styleClass="read-only-field"
+                       GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+            <Label text="Initial Status" styleClass="field-label" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+            <TextField fx:id="statusField" editable="false" focusTraversable="false" styleClass="read-only-field"
+                       GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+            <!-- Customer -->
+            <Label text="Customer *" styleClass="field-label" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="customerCombo" promptText="Select a registered customer" maxWidth="Infinity"
+                      visibleRowCount="10" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            <Label fx:id="noCustomersLabel" text="No customers yet. Add one on the Customers page first."
+                   styleClass="error-label" wrapText="true" visible="false"
+                   GridPane.rowIndex="1" GridPane.columnIndex="2" GridPane.columnSpan="2"/>
+
+            <!-- Device -->
+            <Label text="Device Type *" styleClass="field-label" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="deviceTypeCombo" promptText="Select device type" maxWidth="Infinity"
+                      GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+            <Label text="Brand *" styleClass="field-label" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+            <TextField fx:id="brandField" promptText="e.g. Apple" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+
+            <Label text="Model *" styleClass="field-label" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+            <TextField fx:id="modelField" promptText="e.g. iPhone 12" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+            <Label text="Serial Number" styleClass="field-label" GridPane.rowIndex="3" GridPane.columnIndex="2"/>
+            <TextField fx:id="serialNumberField" promptText="Optional" GridPane.rowIndex="3" GridPane.columnIndex="3"/>
+
+            <Label text="Reported Fault *" styleClass="field-label" GridPane.rowIndex="4" GridPane.columnIndex="0"
+                   GridPane.valignment="TOP"/>
+            <TextArea fx:id="reportedFaultArea" promptText="Describe the problem reported by the customer"
+                      prefRowCount="3" wrapText="true"
+                      GridPane.rowIndex="4" GridPane.columnIndex="1" GridPane.columnSpan="3"/>
+
+            <!-- Dates -->
+            <Label text="Received Date *" styleClass="field-label" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+            <DatePicker fx:id="receivedDatePicker" editable="false" maxWidth="Infinity"
+                        GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+            <Label text="Est. Completion Date *" styleClass="field-label" GridPane.rowIndex="5" GridPane.columnIndex="2"/>
+            <DatePicker fx:id="estimatedCompletionPicker" editable="false" promptText="Pick a date" maxWidth="Infinity"
+                        GridPane.rowIndex="5" GridPane.columnIndex="3"/>
+
+            <!-- Assignment -->
+            <Label text="Technician *" styleClass="field-label" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="technicianCombo" promptText="Assign a technician" maxWidth="Infinity"
+                      GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+            <Label text="Est. Service Charge (LKR) *" styleClass="field-label" GridPane.rowIndex="6" GridPane.columnIndex="2"/>
+            <TextField fx:id="estimatedChargeField" promptText="e.g. 5000" GridPane.rowIndex="6" GridPane.columnIndex="3"/>
+        </GridPane>
+
+        <HBox spacing="10">
+            <Button text="Register Repair" onAction="#handleRegister" styleClass="btn-primary" prefWidth="150"/>
+            <Button text="Clear" onAction="#handleClear" styleClass="btn-secondary" prefWidth="100"/>
+        </HBox>
+    </VBox>
+</VBox>

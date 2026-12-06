@@ -32,6 +32,18 @@ public final class Validator {
         return email;
     }
 
+    public static <T> T requireSelection(T value, String fieldName) throws ValidationException {
+        if (value == null) {
+            throw new ValidationException("Please select " + fieldName + ".");
+        }
+        return value;
+    }
+
+    /** Returns null for a blank optional field, otherwise the trimmed text. */
+    public static String optionalText(String value) {
+        return value == null || value.isBlank() ? null : value.trim();
+    }
+
     /** For prices and charges: a number that is zero or more, e.g. "1500" or "1500.50". */
     public static double requireNonNegativeAmount(String value, String fieldName) throws ValidationException {
         String text = requireText(value, fieldName);
