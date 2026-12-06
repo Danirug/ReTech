@@ -1,0 +1,45 @@
+package com.retech.retech.util;
+
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
+
+import java.io.IOException;
+import java.net.URL;
+
+/**
+ * Loads FXML views and switches the primary stage between the login and main screens.
+ */
+public final class SceneManager {
+
+    private static final String VIEW_PATH = "/com/retech/retech/view/";
+    private static final String STYLESHEET = "/com/retech/retech/css/style.css";
+
+    private static Stage primaryStage;
+
+    private SceneManager() {
+    }
+
+    public static void init(Stage stage) {
+        primaryStage = stage;
+    }
+
+    /** Replaces the whole window content with the given FXML file, e.g. "login.fxml". */
+    public static void switchScene(String fxmlFile, String title) throws IOException {
+        Scene scene = new Scene(loadView(fxmlFile));
+        scene.getStylesheets().add(SceneManager.class.getResource(STYLESHEET).toExternalForm());
+        primaryStage.setTitle(title);
+        primaryStage.setScene(scene);
+        primaryStage.sizeToScene();
+        primaryStage.centerOnScreen();
+    }
+
+    public static Parent loadView(String fxmlFile) throws IOException {
+        URL url = SceneManager.class.getResource(VIEW_PATH + fxmlFile);
+        if (url == null) {
+            throw new IOException("View not found: " + fxmlFile);
+        }
+        return FXMLLoader.load(url);
+    }
+}
