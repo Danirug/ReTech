@@ -32,6 +32,48 @@ public final class Validator {
         return email;
     }
 
+    /** For prices and charges: a number that is zero or more, e.g. "1500" or "1500.50". */
+    public static double requireNonNegativeAmount(String value, String fieldName) throws ValidationException {
+        String text = requireText(value, fieldName);
+        double amount;
+        try {
+            amount = Double.parseDouble(text);
+        } catch (NumberFormatException e) {
+            throw new ValidationException(fieldName + " must be a number.");
+        }
+        if (amount < 0 || Double.isNaN(amount) || Double.isInfinite(amount)) {
+            throw new ValidationException(fieldName + " cannot be negative.");
+        }
+        return amount;
+    }
+
+    /** For stock levels: a whole number that is zero or more. */
+    public static int requireNonNegativeInt(String value, String fieldName) throws ValidationException {
+        int number = parseInt(value, fieldName);
+        if (number < 0) {
+            throw new ValidationException(fieldName + " cannot be negative.");
+        }
+        return number;
+    }
+
+    /** For quantities being added or allocated: a whole number greater than zero. */
+    public static int requirePositiveInt(String value, String fieldName) throws ValidationException {
+        int number = parseInt(value, fieldName);
+        if (number <= 0) {
+            throw new ValidationException(fieldName + " must be greater than zero.");
+        }
+        return number;
+    }
+
+    private static int parseInt(String value, String fieldName) throws ValidationException {
+        String text = requireText(value, fieldName);
+        try {
+            return Integer.parseInt(text);
+        } catch (NumberFormatException e) {
+            throw new ValidationException(fieldName + " must be a whole number.");
+        }
+    }
+
     /** Spaces and dashes are removed before checking, so "077-123 4567" is accepted. */
     public static String requirePhone(String value) throws ValidationException {
         String phone = requireText(value, "Phone number").replaceAll("[\\s-]", "");

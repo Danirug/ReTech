@@ -133,6 +133,46 @@
     -fx-background-color: #a93226;
 }
 
+.btn-success {
+    -fx-background-color: #1e8449;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 5;
+    -fx-cursor: hand;
+}
+
+.btn-success:hover {
+    -fx-background-color: #196f3d;
+}
+
+.hint-label {
+    -fx-text-fill: #8a94a0;
+    -fx-font-size: 12px;
+}
+
+/* ---------- Tables ---------- */
+
+.numeric-column {
+    -fx-alignment: center-right;
+}
+
+/* Rows for parts at or below their reorder level (set by SparePartController). */
+.table-row-cell:low-stock {
+    -fx-background-color: #fdecea;
+}
+
+.table-row-cell:low-stock .table-cell {
+    -fx-text-fill: #a93226;
+}
+
+.table-row-cell:low-stock:selected {
+    -fx-background-color: -fx-selection-bar;
+}
+
+.table-row-cell:low-stock:selected .table-cell {
+    -fx-text-fill: white;
+}
+
 /* ---------- Sidebar ---------- */
 
 .sidebar {
