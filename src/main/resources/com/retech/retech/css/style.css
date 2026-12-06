@@ -334,3 +334,35 @@
     -fx-font-size: 15px;
     -fx-font-weight: bold;
 }
+
+/* ---------- Summary cards (reports, dashboard) ---------- */
+
+.stat-card {
+    -fx-spacing: 6;
+    -fx-min-width: 150;
+}
+
+.stat-label {
+    -fx-text-fill: #5d6d7e;
+    -fx-font-size: 13px;
+}
+
+.stat-value {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+}
+
+.stat-detail {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+}
+
+/* Scrollable pages blend into the content background. */
+.page-scroll,
+.page-scroll > .viewport {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}

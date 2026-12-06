@@ -165,24 +165,12 @@ public class RepairManagementController {
         String keyword = searchField.getText() == null ? "" : searchField.getText().trim().toLowerCase();
         String statusFilter = statusFilterCombo.getValue();
         filteredRepairs.setPredicate(repair ->
-                matchesStatus(repair, statusFilter) && matchesSearch(repair, keyword));
+                matchesStatus(repair, statusFilter) && repair.matchesKeyword(keyword));
     }
 
     private boolean matchesStatus(Repair repair, String statusFilter) {
         return statusFilter == null || statusFilter.equals(ALL_STATUSES)
                 || repair.getStatus().getDisplayName().equals(statusFilter);
-    }
-
-    /** Matches on repair ID, customer (ID or name) or device (brand, model, type, serial). */
-    private boolean matchesSearch(Repair repair, String keyword) {
-        if (keyword.isEmpty()) {
-            return true;
-        }
-        return repair.getRepairId().toLowerCase().contains(keyword)
-                || repair.getCustomerId().toLowerCase().contains(keyword)
-                || repair.getCustomerName().toLowerCase().contains(keyword)
-                || repair.getDevice().toLowerCase().contains(keyword)
-                || (repair.getSerialNumber() != null && repair.getSerialNumber().toLowerCase().contains(keyword));
     }
 
     private void showDetails(Repair repair) {

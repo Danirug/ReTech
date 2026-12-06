@@ -34,6 +34,7 @@ public class Repair {
     private String technicianNotes;
     private RepairStatus status = RepairStatus.RECEIVED;
     private String invoiceId; // null until the repair has been invoiced and paid
+    private Double invoiceTotal; // grand total of the invoice, null until paid
 
     public Repair(String repairId, String customerId, String deviceType, String brand, String model,
                   String serialNumber, String reportedFault, LocalDate receivedDate,
@@ -147,9 +148,34 @@ public class Repair {
         return invoiceId != null;
     }
 
+    public Double getInvoiceTotal() {
+        return invoiceTotal;
+    }
+
+    public void setInvoiceTotal(Double invoiceTotal) {
+        this.invoiceTotal = invoiceTotal;
+    }
+
     /** e.g. "Apple iPhone 12 (Mobile Phone)" */
     public String getDevice() {
         return brand + " " + model + " (" + deviceType + ")";
+    }
+
+    /**
+     * Search used by the repair tables: matches repair ID, customer (ID or name) or
+     * device (brand, model, type, serial number).
+     *
+     * @param keyword lower-case search text; blank matches everything
+     */
+    public boolean matchesKeyword(String keyword) {
+        if (keyword == null || keyword.isBlank()) {
+            return true;
+        }
+        return repairId.toLowerCase().contains(keyword)
+                || customerId.toLowerCase().contains(keyword)
+                || (customerName != null && customerName.toLowerCase().contains(keyword))
+                || getDevice().toLowerCase().contains(keyword)
+                || (serialNumber != null && serialNumber.toLowerCase().contains(keyword));
     }
 
     /** Shown when a repair is listed in a ComboBox, e.g. "R0001 - Apple iPhone 12 - Nimal Perera". */

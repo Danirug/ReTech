@@ -13,6 +13,7 @@ public class MoneyTableCell<S> extends TableCell<S, Double> {
     @Override
     protected void updateItem(Double amount, boolean empty) {
         super.updateItem(amount, empty);
-        setText(empty || amount == null ? null : MoneyUtil.format(amount));
+        // Empty rows show nothing; a row with no amount (e.g. not invoiced yet) shows "-".
+        setText(empty ? null : amount == null ? "-" : MoneyUtil.format(amount));
     }
 }

@@ -19,9 +19,9 @@ import java.util.Optional;
  */
 public class RepairDAO {
 
-    // Joins the customer name and, if one exists, the invoice ID onto each repair.
+    // Joins the customer name and, if one exists, the invoice ID and total onto each repair.
     private static final String SELECT_REPAIRS =
-            "SELECT r.*, c.full_name, i.invoice_id FROM repairs r "
+            "SELECT r.*, c.full_name, i.invoice_id, i.grand_total FROM repairs r "
                     + "JOIN customers c ON c.customer_id = r.customer_id "
                     + "LEFT JOIN invoices i ON i.repair_id = r.repair_id ";
 
@@ -177,6 +177,8 @@ public class RepairDAO {
         repair.setTechnicianNotes(rs.getString("technician_notes"));
         repair.setStatus(RepairStatus.fromDisplayName(rs.getString("status")));
         repair.setInvoiceId(rs.getString("invoice_id"));
+        double invoiceTotal = rs.getDouble("grand_total");
+        repair.setInvoiceTotal(rs.wasNull() ? null : invoiceTotal);
         return repair;
     }
 }
