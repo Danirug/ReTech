@@ -33,6 +33,7 @@ public class Repair {
     private Double serviceCharge; // null until the final charge is set
     private String technicianNotes;
     private RepairStatus status = RepairStatus.RECEIVED;
+    private String invoiceId; // null until the repair has been invoiced and paid
 
     public Repair(String repairId, String customerId, String deviceType, String brand, String model,
                   String serialNumber, String reportedFault, LocalDate receivedDate,
@@ -132,6 +133,18 @@ public class Repair {
 
     public void setStatus(RepairStatus status) {
         this.status = status;
+    }
+
+    public String getInvoiceId() {
+        return invoiceId;
+    }
+
+    public void setInvoiceId(String invoiceId) {
+        this.invoiceId = invoiceId;
+    }
+
+    public boolean isInvoiced() {
+        return invoiceId != null;
     }
 
     /** e.g. "Apple iPhone 12 (Mobile Phone)" */

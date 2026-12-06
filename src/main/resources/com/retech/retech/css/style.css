@@ -173,6 +173,68 @@
     -fx-text-fill: white;
 }
 
+/* ---------- Repair status colours (StatusTableCell / status labels) ---------- */
+
+.badge {
+    -fx-padding: 4 10;
+    -fx-background-radius: 12;
+    -fx-font-weight: bold;
+}
+
+.status-received {
+    -fx-text-fill: #2471a3;
+}
+
+.status-diagnosing {
+    -fx-text-fill: #b9770e;
+}
+
+.status-in-progress {
+    -fx-text-fill: #7d3c98;
+}
+
+.status-ready-for-collection {
+    -fx-text-fill: #1e8449;
+    -fx-font-weight: bold;
+}
+
+.status-collected {
+    -fx-text-fill: #5d6d7e;
+}
+
+.status-cancelled {
+    -fx-text-fill: #c0392b;
+}
+
+/* Keep text readable on the blue selection bar. */
+.table-row-cell:selected .table-cell {
+    -fx-text-fill: white;
+}
+
+.badge.status-received {
+    -fx-background-color: #d6eaf8;
+}
+
+.badge.status-diagnosing {
+    -fx-background-color: #fdebd0;
+}
+
+.badge.status-in-progress {
+    -fx-background-color: #ebdef0;
+}
+
+.badge.status-ready-for-collection {
+    -fx-background-color: #d5f5e3;
+}
+
+.badge.status-collected {
+    -fx-background-color: #e5e8ec;
+}
+
+.badge.status-cancelled {
+    -fx-background-color: #fadbd8;
+}
+
 /* ---------- Sidebar ---------- */
 
 .sidebar {
