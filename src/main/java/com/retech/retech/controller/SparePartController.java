@@ -4,12 +4,10 @@ import com.retech.retech.model.SparePart;
 import com.retech.retech.service.SparePartService;
 import com.retech.retech.service.ValidationException;
 import com.retech.retech.util.AlertUtil;
-import com.retech.retech.util.MoneyUtil;
 import javafx.css.PseudoClass;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
-import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableRow;
 import javafx.scene.control.TableView;
@@ -60,13 +58,7 @@ public class SparePartController extends CrudController<SparePart> {
         categoryCombo.getItems().setAll(SparePart.CATEGORIES);
 
         // Show prices as "1,500.00" instead of "1500.0".
-        unitPriceColumn.setCellFactory(column -> new TableCell<>() {
-            @Override
-            protected void updateItem(Double price, boolean empty) {
-                super.updateItem(price, empty);
-                setText(empty || price == null ? null : MoneyUtil.format(price));
-            }
-        });
+        unitPriceColumn.setCellFactory(column -> new MoneyTableCell<>());
 
         // Tint rows red when the part is low on stock (style defined in style.css).
         partTable.setRowFactory(table -> new TableRow<>() {

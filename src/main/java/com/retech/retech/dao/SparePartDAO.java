@@ -9,6 +9,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 /**
  * Database access for the spare_parts table.
@@ -32,6 +33,16 @@ public class SparePartDAO {
             }
         }
         return parts;
+    }
+
+    public Optional<SparePart> findById(String partId) throws SQLException {
+        try (Connection connection = DBConnection.getConnection();
+             PreparedStatement ps = connection.prepareStatement(SELECT_COLUMNS + " WHERE part_id = ?")) {
+            ps.setString(1, partId);
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next() ? Optional.of(mapRow(rs)) : Optional.empty();
+            }
+        }
     }
 
     public void insert(SparePart part) throws SQLException {
