@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Summary cards, recent repairs and status summary are added in step 10. -->
+<VBox xmlns:fx="http://javafx.com/fxml" spacing="8">
+    <Label text="Welcome to ReTech" styleClass="page-heading"/>
+    <Label text="Use the sidebar to manage customers, repairs, spare parts and invoices."
+           styleClass="page-subheading"/>
+</VBox>

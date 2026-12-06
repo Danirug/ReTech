@@ -35,6 +35,10 @@ public final class SceneManager {
         primaryStage.centerOnScreen();
     }
 
+    public static boolean hasView(String fxmlFile) {
+        return SceneManager.class.getResource(VIEW_PATH + fxmlFile) != null;
+    }
+
     public static Parent loadView(String fxmlFile) throws IOException {
         URL url = SceneManager.class.getResource(VIEW_PATH + fxmlFile);
         if (url == null) {
