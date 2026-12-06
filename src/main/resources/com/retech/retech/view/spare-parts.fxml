@@ -74,7 +74,7 @@
     <VBox styleClass="card" spacing="12" VBox.vgrow="ALWAYS">
         <HBox spacing="10" alignment="CENTER_LEFT">
             <Label text="Spare Parts Inventory" styleClass="card-title"/>
-            <Label text="Low-stock rows are highlighted in red" styleClass="hint-label"/>
+            <Label text="Parts at or below their reorder level show Low Stock" styleClass="hint-label"/>
             <Region HBox.hgrow="ALWAYS"/>
             <TextField fx:id="searchField" promptText="Search by ID, name, category or device" prefWidth="300"/>
         </HBox>
@@ -87,7 +87,7 @@
                 <TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN"/>
             </columnResizePolicy>
             <columns>
-                <TableColumn text="Part ID" prefWidth="80">
+                <TableColumn text="Part ID" minWidth="80" prefWidth="80">
                     <cellValueFactory><PropertyValueFactory property="partId"/></cellValueFactory>
                 </TableColumn>
                 <TableColumn text="Part Name" prefWidth="170">
@@ -99,16 +99,16 @@
                 <TableColumn text="Compatible Device" prefWidth="150">
                     <cellValueFactory><PropertyValueFactory property="compatibleDevice"/></cellValueFactory>
                 </TableColumn>
-                <TableColumn fx:id="unitPriceColumn" text="Unit Price (LKR)" prefWidth="120" styleClass="numeric-column">
+                <TableColumn fx:id="unitPriceColumn" text="Unit Price (LKR)" minWidth="135" prefWidth="120" styleClass="numeric-column">
                     <cellValueFactory><PropertyValueFactory property="unitPrice"/></cellValueFactory>
                 </TableColumn>
-                <TableColumn text="Stock" prefWidth="70" styleClass="numeric-column">
+                <TableColumn text="Stock" minWidth="70" prefWidth="70" styleClass="numeric-column">
                     <cellValueFactory><PropertyValueFactory property="stockQuantity"/></cellValueFactory>
                 </TableColumn>
-                <TableColumn text="Reorder Level" prefWidth="100" styleClass="numeric-column">
+                <TableColumn text="Reorder Level" minWidth="115" prefWidth="100" styleClass="numeric-column">
                     <cellValueFactory><PropertyValueFactory property="reorderLevel"/></cellValueFactory>
                 </TableColumn>
-                <TableColumn text="Status" prefWidth="100">
+                <TableColumn fx:id="stockStatusColumn" text="Status" minWidth="120" prefWidth="110">
                     <cellValueFactory><PropertyValueFactory property="stockStatus"/></cellValueFactory>
                 </TableColumn>
             </columns>

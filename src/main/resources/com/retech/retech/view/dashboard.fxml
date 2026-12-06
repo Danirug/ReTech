@@ -6,36 +6,38 @@
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.cell.PropertyValueFactory?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
 
 <VBox xmlns:fx="http://javafx.com/fxml" fx:controller="com.retech.retech.controller.DashboardController"
-      spacing="16">
+      spacing="20">
 
-    <VBox spacing="2">
+    <VBox spacing="4">
         <Label fx:id="welcomeLabel" styleClass="page-heading"/>
         <Label fx:id="dateLabel" styleClass="page-subheading"/>
     </VBox>
 
     <!-- Summary cards -->
-    <HBox spacing="14">
-        <VBox styleClass="card, stat-card" HBox.hgrow="ALWAYS">
+    <HBox spacing="16">
+        <VBox styleClass="card" spacing="8" HBox.hgrow="ALWAYS" minWidth="150">
             <Label text="Total Customers" styleClass="stat-label"/>
             <Label fx:id="totalCustomersLabel" styleClass="stat-value"/>
         </VBox>
-        <VBox styleClass="card, stat-card" HBox.hgrow="ALWAYS">
+        <VBox styleClass="card" spacing="8" HBox.hgrow="ALWAYS" minWidth="150">
             <Label text="Active Repairs" styleClass="stat-label"/>
             <Label fx:id="activeRepairsLabel" styleClass="stat-value"/>
         </VBox>
-        <VBox styleClass="card, stat-card" HBox.hgrow="ALWAYS">
+        <VBox styleClass="card" spacing="8" HBox.hgrow="ALWAYS" minWidth="150">
             <Label text="Ready for Collection" styleClass="stat-label"/>
             <Label fx:id="readyLabel" styleClass="stat-value"/>
         </VBox>
-        <VBox fx:id="lowStockCard" styleClass="card, stat-card" HBox.hgrow="ALWAYS">
+        <VBox fx:id="lowStockCard" styleClass="card" spacing="8" HBox.hgrow="ALWAYS" minWidth="150">
             <Label text="Low-Stock Parts" styleClass="stat-label"/>
             <Label fx:id="lowStockLabel" styleClass="stat-value"/>
         </VBox>
-        <VBox styleClass="card, stat-card" HBox.hgrow="ALWAYS">
+        <VBox styleClass="card" spacing="8" HBox.hgrow="ALWAYS" minWidth="190">
             <Label text="Today's Revenue" styleClass="stat-label"/>
             <Label fx:id="todayRevenueLabel" styleClass="stat-value"/>
         </VBox>
@@ -43,8 +45,11 @@
 
     <HBox spacing="16" VBox.vgrow="ALWAYS">
         <!-- Recent repair requests -->
-        <VBox styleClass="card" spacing="10" HBox.hgrow="ALWAYS">
-            <Label text="Recent Repair Requests" styleClass="card-title"/>
+        <VBox styleClass="card" spacing="14" HBox.hgrow="ALWAYS">
+            <VBox spacing="2">
+                <Label text="Recent Repair Requests" styleClass="card-title"/>
+                <Label text="The latest devices received" styleClass="hint-label"/>
+            </VBox>
             <TableView fx:id="recentTable" VBox.vgrow="ALWAYS">
                 <placeholder>
                     <Label text="No repairs registered yet."/>
@@ -53,32 +58,40 @@
                     <TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN"/>
                 </columnResizePolicy>
                 <columns>
-                    <TableColumn text="Repair ID" prefWidth="75">
+                    <TableColumn text="Repair ID" minWidth="95" prefWidth="80">
                         <cellValueFactory><PropertyValueFactory property="repairId"/></cellValueFactory>
                     </TableColumn>
-                    <TableColumn text="Customer" prefWidth="130">
+                    <TableColumn text="Customer" prefWidth="140">
                         <cellValueFactory><PropertyValueFactory property="customerName"/></cellValueFactory>
                     </TableColumn>
-                    <TableColumn text="Device" prefWidth="170">
+                    <TableColumn text="Device" prefWidth="190">
                         <cellValueFactory><PropertyValueFactory property="device"/></cellValueFactory>
                     </TableColumn>
-                    <TableColumn text="Received" prefWidth="90">
-                        <cellValueFactory><PropertyValueFactory property="receivedDate"/></cellValueFactory>
-                    </TableColumn>
-                    <TableColumn fx:id="recentStatusColumn" text="Status" prefWidth="140">
+                    <TableColumn fx:id="recentStatusColumn" text="Status" minWidth="175" prefWidth="150">
                         <cellValueFactory><PropertyValueFactory property="status"/></cellValueFactory>
                     </TableColumn>
                 </columns>
             </TableView>
         </VBox>
 
-        <!-- Repair status summary -->
-        <VBox styleClass="card" spacing="6" prefWidth="360" minWidth="300">
-            <Label text="Repair Status Summary" styleClass="card-title"/>
-            <StackPane VBox.vgrow="ALWAYS">
-                <PieChart fx:id="statusChart" legendVisible="false" labelsVisible="true" animated="false"/>
+        <!-- Repair status summary: donut chart with the total in the middle, legend below -->
+        <VBox styleClass="card" spacing="14" prefWidth="290" minWidth="280">
+            <VBox spacing="2">
+                <Label text="Repair Status Summary" styleClass="card-title"/>
+                <Label text="All repairs by current status" styleClass="hint-label"/>
+            </VBox>
+            <StackPane fx:id="donutPane">
+                <PieChart fx:id="statusChart" legendVisible="false" labelsVisible="false" animated="false"
+                          startAngle="90" minWidth="176" minHeight="176" prefWidth="176" prefHeight="176"
+                          maxWidth="176" maxHeight="176"/>
+                <Circle radius="49" styleClass="donut-hole"/>
+                <VBox alignment="CENTER" mouseTransparent="true">
+                    <Label fx:id="totalRepairsLabel" styleClass="donut-total"/>
+                    <Label text="repairs" styleClass="hint-label"/>
+                </VBox>
                 <Label fx:id="noRepairsLabel" text="No repairs yet." styleClass="page-subheading" visible="false"/>
             </StackPane>
+            <VBox fx:id="legendBox" spacing="6"/>
         </VBox>
     </HBox>
 </VBox>

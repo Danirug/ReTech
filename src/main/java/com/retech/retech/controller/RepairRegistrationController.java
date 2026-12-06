@@ -7,6 +7,7 @@ import com.retech.retech.service.CustomerService;
 import com.retech.retech.service.RepairService;
 import com.retech.retech.service.ValidationException;
 import com.retech.retech.util.AlertUtil;
+import com.retech.retech.util.DateUtil;
 import com.retech.retech.util.MoneyUtil;
 import javafx.fxml.FXML;
 import javafx.scene.control.ComboBox;
@@ -54,6 +55,7 @@ public class RepairRegistrationController {
     private void initialize() {
         deviceTypeCombo.getItems().setAll(Repair.DEVICE_TYPES);
         technicianCombo.getItems().setAll(Repair.TECHNICIANS);
+        DateUtil.useIsoFormat(receivedDatePicker, estimatedCompletionPicker);
         statusField.setText(RepairStatus.RECEIVED.getDisplayName());
         loadCustomers();
         handleClear();

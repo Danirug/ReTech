@@ -10,32 +10,49 @@
 <?import javafx.scene.layout.VBox?>
 
 <StackPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.retech.retech.controller.LoginController"
-           styleClass="login-root" prefWidth="900" prefHeight="600">
-    <VBox styleClass="login-card" spacing="10" maxWidth="360" maxHeight="-Infinity">
-        <padding>
-            <Insets top="32" right="32" bottom="32" left="32"/>
-        </padding>
+           styleClass="login-root" prefWidth="960" prefHeight="640">
 
-        <Label text="ReTech" styleClass="login-title"/>
-        <Label text="Electronic Device Repair &amp; Service Center" styleClass="login-subtitle" wrapText="true"/>
+    <VBox alignment="CENTER" spacing="18">
+        <VBox styleClass="login-card" spacing="8" prefWidth="380" maxWidth="380" maxHeight="-Infinity">
+            <padding>
+                <Insets top="36" right="36" bottom="32" left="36"/>
+            </padding>
 
-        <Label text="Username" styleClass="field-label">
-            <VBox.margin>
-                <Insets top="16"/>
-            </VBox.margin>
-        </Label>
-        <TextField fx:id="usernameField" promptText="Enter username"/>
+            <StackPane styleClass="logo-mark, logo-mark-large" StackPane.alignment="CENTER_LEFT">
+                <Label text="R" styleClass="logo-letter"/>
+            </StackPane>
 
-        <Label text="Password" styleClass="field-label"/>
-        <PasswordField fx:id="passwordField" promptText="Enter password"/>
+            <Label text="Sign in to ReTech" styleClass="login-title">
+                <VBox.margin>
+                    <Insets top="14"/>
+                </VBox.margin>
+            </Label>
+            <Label text="Electronic Device Repair &amp; Service Center" styleClass="login-subtitle" wrapText="true"/>
 
-        <Label fx:id="errorLabel" styleClass="error-label" wrapText="true"/>
+            <Label text="Username" styleClass="field-label">
+                <VBox.margin>
+                    <Insets top="18"/>
+                </VBox.margin>
+            </Label>
+            <TextField fx:id="usernameField" promptText="Enter your username"/>
 
-        <HBox spacing="10">
-            <Button text="Login" defaultButton="true" onAction="#handleLogin"
-                    styleClass="btn-primary" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
-            <Button text="Clear" onAction="#handleClear"
-                    styleClass="btn-secondary" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
-        </HBox>
+            <Label text="Password" styleClass="field-label">
+                <VBox.margin>
+                    <Insets top="8"/>
+                </VBox.margin>
+            </Label>
+            <PasswordField fx:id="passwordField" promptText="Enter your password"/>
+
+            <Label fx:id="errorLabel" styleClass="error-label" wrapText="true" minHeight="22"/>
+
+            <HBox spacing="10">
+                <Button text="Sign In" defaultButton="true" onAction="#handleLogin"
+                        styleClass="btn-primary" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                <Button text="Clear" onAction="#handleClear"
+                        styleClass="btn-secondary" prefWidth="96"/>
+            </HBox>
+        </VBox>
+
+        <Label text="ReTech Service Center Management System" styleClass="login-footer"/>
     </VBox>
 </StackPane>

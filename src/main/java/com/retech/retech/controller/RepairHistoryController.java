@@ -8,6 +8,7 @@ import com.retech.retech.service.AllocationService;
 import com.retech.retech.service.InvoiceService;
 import com.retech.retech.service.RepairService;
 import com.retech.retech.util.AlertUtil;
+import com.retech.retech.util.DateUtil;
 import com.retech.retech.util.MoneyUtil;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -96,6 +97,9 @@ public class RepairHistoryController {
     private void initialize() {
         historyTable.setItems(filteredRepairs);
         partsTable.setItems(parts);
+        DateUtil.useIsoFormat(fromDatePicker, toDatePicker);
+        // The error line only takes up space when it has a message.
+        filterMessageLabel.managedProperty().bind(filterMessageLabel.textProperty().isNotEmpty());
         statusColumn.setCellFactory(column -> new StatusTableCell<>());
         invoiceTotalColumn.setCellFactory(column -> new MoneyTableCell<>());
         unitPriceColumn.setCellFactory(column -> new MoneyTableCell<>());

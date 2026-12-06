@@ -1,6 +1,7 @@
 package com.retech.retech;
 
 import com.retech.retech.util.DatabaseInitializer;
+import com.retech.retech.util.FontLoader;
 import com.retech.retech.util.SceneManager;
 import javafx.application.Application;
 import javafx.application.Platform;
@@ -15,6 +16,7 @@ public class ReTechApplication extends Application {
     @Override
     public void start(Stage stage) {
         try {
+            FontLoader.load();
             DatabaseInitializer.initialize();
             SceneManager.init(stage);
             SceneManager.switchScene("login.fxml", "ReTech - Login");

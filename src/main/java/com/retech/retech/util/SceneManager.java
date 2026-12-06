@@ -39,8 +39,12 @@ public final class SceneManager {
         return primaryStage;
     }
 
+    public static String stylesheetUrl() {
+        return SceneManager.class.getResource(STYLESHEET).toExternalForm();
+    }
+
     public static void applyStylesheet(Scene scene) {
-        scene.getStylesheets().add(SceneManager.class.getResource(STYLESHEET).toExternalForm());
+        scene.getStylesheets().add(stylesheetUrl());
     }
 
     /** Creates a loader for a view, for when the caller needs the controller object (e.g. to pass data). */

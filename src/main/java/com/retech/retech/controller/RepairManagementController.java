@@ -190,7 +190,7 @@ public class RepairManagementController {
         invoiceLabel.setText(repair.isInvoiced() ? repair.getInvoiceId() : "Not invoiced");
 
         diagnosisArea.setText(repair.getDiagnosis());
-        serviceChargeField.setText(repair.getServiceCharge() == null ? "" : String.valueOf(repair.getServiceCharge()));
+        serviceChargeField.setText(repair.getServiceCharge() == null ? "" : MoneyUtil.plain(repair.getServiceCharge()));
         notesArea.setText(repair.getTechnicianNotes());
 
         StatusTableCell.applyStatusStyle(currentStatusLabel, repair.getStatus());

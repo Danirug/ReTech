@@ -13,6 +13,11 @@ public final class MoneyUtil {
         return String.format("%,.2f", amount);
     }
 
+    /** For putting an amount back into a text field: e.g. 2500.0 -> "2500.00" (no thousands separator). */
+    public static String plain(double amount) {
+        return String.format(java.util.Locale.ROOT, "%.2f", amount);
+    }
+
     /**
      * Converts an amount to whole cents, e.g. 1500.5 -> 150050. Comparing cents avoids
      * floating-point rounding problems such as 0.1 + 0.2 != 0.3.

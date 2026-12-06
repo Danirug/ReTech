@@ -63,20 +63,20 @@
                 <TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN"/>
             </columnResizePolicy>
             <columns>
-                <TableColumn text="Part ID" prefWidth="80">
+                <TableColumn text="Part ID" minWidth="80" prefWidth="80">
                     <cellValueFactory><PropertyValueFactory property="partId"/></cellValueFactory>
                 </TableColumn>
                 <TableColumn text="Part Name" prefWidth="250">
                     <cellValueFactory><PropertyValueFactory property="partName"/></cellValueFactory>
                 </TableColumn>
-                <TableColumn text="Quantity" prefWidth="80" styleClass="numeric-column">
+                <TableColumn text="Quantity" minWidth="85" prefWidth="80" styleClass="numeric-column">
                     <cellValueFactory><PropertyValueFactory property="quantity"/></cellValueFactory>
                 </TableColumn>
-                <TableColumn fx:id="unitPriceColumn" text="Recorded Unit Price (LKR)" prefWidth="170"
+                <TableColumn fx:id="unitPriceColumn" text="Recorded Unit Price (LKR)" minWidth="190" prefWidth="170"
                              styleClass="numeric-column">
                     <cellValueFactory><PropertyValueFactory property="unitPrice"/></cellValueFactory>
                 </TableColumn>
-                <TableColumn fx:id="lineTotalColumn" text="Line Total (LKR)" prefWidth="140" styleClass="numeric-column">
+                <TableColumn fx:id="lineTotalColumn" text="Line Total (LKR)" minWidth="135" prefWidth="140" styleClass="numeric-column">
                     <cellValueFactory><PropertyValueFactory property="lineTotal"/></cellValueFactory>
                 </TableColumn>
             </columns>

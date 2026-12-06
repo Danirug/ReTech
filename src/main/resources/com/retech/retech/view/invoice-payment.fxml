@@ -33,7 +33,7 @@
                 <Label fx:id="technicianLabel" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
                 <Label text="Diagnosis" styleClass="field-label" GridPane.rowIndex="3" GridPane.columnIndex="0"
                        GridPane.valignment="TOP"/>
-                <Label fx:id="diagnosisLabel" wrapText="true" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                <Label fx:id="diagnosisLabel" wrapText="true" minHeight="-Infinity" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
                 <Label text="Payment" styleClass="field-label" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
                 <Label fx:id="paymentStatusLabel" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
             </GridPane>
@@ -52,13 +52,13 @@
                     <TableColumn text="Part" prefWidth="200">
                         <cellValueFactory><PropertyValueFactory property="partName"/></cellValueFactory>
                     </TableColumn>
-                    <TableColumn text="Qty" prefWidth="50" styleClass="numeric-column">
+                    <TableColumn text="Qty" minWidth="55" prefWidth="50" styleClass="numeric-column">
                         <cellValueFactory><PropertyValueFactory property="quantity"/></cellValueFactory>
                     </TableColumn>
-                    <TableColumn fx:id="unitPriceColumn" text="Recorded Price" prefWidth="110" styleClass="numeric-column">
+                    <TableColumn fx:id="unitPriceColumn" text="Recorded Price" minWidth="120" prefWidth="110" styleClass="numeric-column">
                         <cellValueFactory><PropertyValueFactory property="unitPrice"/></cellValueFactory>
                     </TableColumn>
-                    <TableColumn fx:id="lineTotalColumn" text="Line Total" prefWidth="110" styleClass="numeric-column">
+                    <TableColumn fx:id="lineTotalColumn" text="Line Total" minWidth="105" prefWidth="110" styleClass="numeric-column">
                         <cellValueFactory><PropertyValueFactory property="lineTotal"/></cellValueFactory>
                     </TableColumn>
                 </columns>
@@ -73,7 +73,7 @@
         <VBox fx:id="paymentInputs" spacing="6">
             <Label text="Final Service Charge (LKR) *" styleClass="field-label"/>
             <TextField fx:id="serviceChargeField" promptText="e.g. 6500"/>
-            <Label fx:id="serviceChargeHint" styleClass="hint-label" wrapText="true"/>
+            <Label fx:id="serviceChargeHint" styleClass="hint-label" wrapText="true" minHeight="-Infinity"/>
         </VBox>
 
         <GridPane hgap="10" vgap="6">
@@ -95,7 +95,7 @@
         </VBox>
 
         <Label text="Change" styleClass="field-label"/>
-        <Label fx:id="changeLabel" text="-" wrapText="true"/>
+        <Label fx:id="changeLabel" text="-" wrapText="true" styleClass="stat-detail" minHeight="-Infinity"/>
 
         <VBox spacing="8">
             <Button fx:id="payButton" text="Save Payment &amp; Generate Invoice" onAction="#handlePay"

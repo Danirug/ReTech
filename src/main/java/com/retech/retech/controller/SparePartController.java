@@ -4,10 +4,13 @@ import com.retech.retech.model.SparePart;
 import com.retech.retech.service.SparePartService;
 import com.retech.retech.service.ValidationException;
 import com.retech.retech.util.AlertUtil;
+import com.retech.retech.util.MoneyUtil;
 import javafx.css.PseudoClass;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.Label;
+import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableRow;
 import javafx.scene.control.TableView;
@@ -50,6 +53,8 @@ public class SparePartController extends CrudController<SparePart> {
     private TableView<SparePart> partTable;
     @FXML
     private TableColumn<SparePart, Double> unitPriceColumn;
+    @FXML
+    private TableColumn<SparePart, String> stockStatusColumn;
 
     private final SparePartService sparePartService = new SparePartService();
 
@@ -60,7 +65,25 @@ public class SparePartController extends CrudController<SparePart> {
         // Show prices as "1,500.00" instead of "1500.0".
         unitPriceColumn.setCellFactory(column -> new MoneyTableCell<>());
 
-        // Tint rows red when the part is low on stock (style defined in style.css).
+        // Show "Low Stock" / "In Stock" as a coloured pill.
+        stockStatusColumn.setCellFactory(column -> new TableCell<>() {
+            private final Label pill = new Label();
+
+            @Override
+            protected void updateItem(String status, boolean empty) {
+                super.updateItem(status, empty);
+                setText(null);
+                if (empty || status == null) {
+                    setGraphic(null);
+                } else {
+                    pill.setText(status);
+                    pill.getStyleClass().setAll("label", "badge", "Low Stock".equals(status) ? "pill-danger" : "pill-success");
+                    setGraphic(pill);
+                }
+            }
+        });
+
+        // Tint low-stock rows (style defined in style.css).
         partTable.setRowFactory(table -> new TableRow<>() {
             @Override
             protected void updateItem(SparePart part, boolean empty) {
@@ -161,7 +184,7 @@ public class SparePartController extends CrudController<SparePart> {
         partNameField.setText(part.getPartName());
         categoryCombo.setValue(part.getCategory());
         compatibleDeviceField.setText(part.getCompatibleDevice());
-        unitPriceField.setText(String.valueOf(part.getUnitPrice()));
+        unitPriceField.setText(MoneyUtil.plain(part.getUnitPrice()));
         stockQuantityField.setText(String.valueOf(part.getStockQuantity()));
         reorderLevelField.setText(String.valueOf(part.getReorderLevel()));
         restockQuantityField.clear();

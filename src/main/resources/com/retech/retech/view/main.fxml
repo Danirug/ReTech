@@ -10,41 +10,49 @@
 <?import javafx.scene.layout.VBox?>
 
 <BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.retech.retech.controller.MainController"
-            prefWidth="1200" prefHeight="760">
+            prefWidth="1240" prefHeight="780">
 
     <left>
-        <VBox styleClass="sidebar" prefWidth="220" spacing="4">
+        <VBox styleClass="sidebar" prefWidth="236" minWidth="236" spacing="2">
             <padding>
-                <Insets top="20" right="12" bottom="20" left="12"/>
+                <Insets top="20" right="14" bottom="18" left="14"/>
             </padding>
 
-            <Label text="ReTech" styleClass="sidebar-title"/>
-            <Label text="Repair &amp; Service Center" styleClass="sidebar-subtitle"/>
+            <!-- Brand -->
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <padding>
+                    <Insets left="4" bottom="22"/>
+                </padding>
+                <StackPane styleClass="logo-mark">
+                    <Label text="R" styleClass="logo-letter"/>
+                </StackPane>
+                <VBox>
+                    <Label text="ReTech" styleClass="sidebar-title"/>
+                    <Label text="Repair &amp; Service Center" styleClass="sidebar-subtitle"/>
+                </VBox>
+            </HBox>
+
+            <Label text="MENU" styleClass="sidebar-section"/>
 
             <!-- userData = FXML file loaded into the content area when the button is clicked -->
-            <VBox spacing="4">
-                <VBox.margin>
-                    <Insets top="20"/>
-                </VBox.margin>
-                <Button fx:id="dashboardButton" text="Dashboard" userData="dashboard.fxml"
-                        onAction="#handleNavigation" styleClass="nav-button" maxWidth="Infinity"/>
-                <Button text="Customers" userData="customers.fxml"
-                        onAction="#handleNavigation" styleClass="nav-button" maxWidth="Infinity"/>
-                <Button text="Repair Registration" userData="repair-registration.fxml"
-                        onAction="#handleNavigation" styleClass="nav-button" maxWidth="Infinity"/>
-                <Button text="Repair Management" userData="repair-management.fxml"
-                        onAction="#handleNavigation" styleClass="nav-button" maxWidth="Infinity"/>
-                <Button text="Parts Allocation" userData="parts-allocation.fxml"
-                        onAction="#handleNavigation" styleClass="nav-button" maxWidth="Infinity"/>
-                <Button text="Spare Parts" userData="spare-parts.fxml"
-                        onAction="#handleNavigation" styleClass="nav-button" maxWidth="Infinity"/>
-                <Button text="Invoice &amp; Payment" userData="invoice-payment.fxml"
-                        onAction="#handleNavigation" styleClass="nav-button" maxWidth="Infinity"/>
-                <Button text="Repair History" userData="repair-history.fxml"
-                        onAction="#handleNavigation" styleClass="nav-button" maxWidth="Infinity"/>
-                <Button text="Reports" userData="reports.fxml"
-                        onAction="#handleNavigation" styleClass="nav-button" maxWidth="Infinity"/>
-            </VBox>
+            <Button fx:id="dashboardButton" text="Dashboard" userData="dashboard.fxml"
+                    onAction="#handleNavigation" styleClass="nav-button" maxWidth="Infinity"/>
+            <Button text="Customers" userData="customers.fxml"
+                    onAction="#handleNavigation" styleClass="nav-button" maxWidth="Infinity"/>
+            <Button text="Repair Registration" userData="repair-registration.fxml"
+                    onAction="#handleNavigation" styleClass="nav-button" maxWidth="Infinity"/>
+            <Button text="Repair Management" userData="repair-management.fxml"
+                    onAction="#handleNavigation" styleClass="nav-button" maxWidth="Infinity"/>
+            <Button text="Parts Allocation" userData="parts-allocation.fxml"
+                    onAction="#handleNavigation" styleClass="nav-button" maxWidth="Infinity"/>
+            <Button text="Spare Parts" userData="spare-parts.fxml"
+                    onAction="#handleNavigation" styleClass="nav-button" maxWidth="Infinity"/>
+            <Button text="Invoice &amp; Payment" userData="invoice-payment.fxml"
+                    onAction="#handleNavigation" styleClass="nav-button" maxWidth="Infinity"/>
+            <Button text="Repair History" userData="repair-history.fxml"
+                    onAction="#handleNavigation" styleClass="nav-button" maxWidth="Infinity"/>
+            <Button text="Reports" userData="reports.fxml"
+                    onAction="#handleNavigation" styleClass="nav-button" maxWidth="Infinity"/>
 
             <Region VBox.vgrow="ALWAYS"/>
             <Button text="Logout" onAction="#handleLogout" styleClass="logout-button" maxWidth="Infinity"/>
@@ -52,13 +60,17 @@
     </left>
 
     <top>
-        <HBox styleClass="top-bar" spacing="10" alignment="CENTER_LEFT">
+        <HBox styleClass="top-bar" spacing="12" alignment="CENTER_LEFT">
             <padding>
-                <Insets top="14" right="24" bottom="14" left="24"/>
+                <Insets top="12" right="24" bottom="12" left="24"/>
             </padding>
             <Label fx:id="pageTitleLabel" styleClass="top-bar-title"/>
             <Region HBox.hgrow="ALWAYS"/>
-            <Label fx:id="userLabel" styleClass="top-bar-user"/>
+            <Label fx:id="avatarLabel" styleClass="avatar"/>
+            <VBox alignment="CENTER_LEFT">
+                <Label fx:id="userLabel" styleClass="top-bar-user"/>
+                <Label text="Staff account" styleClass="top-bar-role"/>
+            </VBox>
         </HBox>
     </top>
 

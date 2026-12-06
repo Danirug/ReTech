@@ -13,6 +13,7 @@
 <?import javafx.scene.control.cell.PropertyValueFactory?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
 <!-- The report is taller than the window, so it scrolls. -->
@@ -20,133 +21,146 @@
             fitToWidth="true" styleClass="page-scroll">
     <VBox spacing="16">
         <padding>
-            <Insets right="6"/>
+            <Insets right="10" bottom="4"/>
         </padding>
 
         <!-- Period selection -->
         <HBox styleClass="card" spacing="10" alignment="CENTER_LEFT">
-            <Label text="From" styleClass="field-label"/>
-            <DatePicker fx:id="fromDatePicker" editable="false" prefWidth="140"/>
-            <Label text="To" styleClass="field-label"/>
-            <DatePicker fx:id="toDatePicker" editable="false" prefWidth="140"/>
-            <Button text="Generate Report" onAction="#handleGenerate" styleClass="btn-primary"/>
-            <Button text="Today" onAction="#handleToday" styleClass="btn-secondary"/>
-            <Button text="This Month" onAction="#handleThisMonth" styleClass="btn-secondary"/>
+            <VBox spacing="4">
+                <Label text="From" styleClass="field-label"/>
+                <DatePicker fx:id="fromDatePicker" editable="false" prefWidth="150"/>
+            </VBox>
+            <VBox spacing="4">
+                <Label text="To" styleClass="field-label"/>
+                <DatePicker fx:id="toDatePicker" editable="false" prefWidth="150"/>
+            </VBox>
+            <VBox spacing="4">
+                <Label text=" " styleClass="field-label"/>
+                <HBox spacing="8">
+                    <Button text="Generate Report" onAction="#handleGenerate" styleClass="btn-primary"/>
+                    <Button text="Today" onAction="#handleToday" styleClass="btn-secondary"/>
+                    <Button text="This Month" onAction="#handleThisMonth" styleClass="btn-secondary"/>
+                </HBox>
+            </VBox>
             <Region HBox.hgrow="ALWAYS"/>
-            <Label fx:id="periodLabel" styleClass="hint-label"/>
+            <VBox spacing="2" alignment="CENTER_RIGHT">
+                <Label text="Report period" styleClass="hint-label"/>
+                <Label fx:id="periodLabel" styleClass="field-label"/>
+            </VBox>
         </HBox>
 
         <!-- Revenue summary -->
         <HBox spacing="16">
-            <VBox styleClass="card, stat-card" HBox.hgrow="ALWAYS">
+            <VBox styleClass="card" spacing="8" HBox.hgrow="ALWAYS" minWidth="150">
                 <Label text="Paid Repairs" styleClass="stat-label"/>
                 <Label fx:id="paidRepairsLabel" styleClass="stat-value"/>
             </VBox>
-            <VBox styleClass="card, stat-card" HBox.hgrow="ALWAYS">
+            <VBox styleClass="card" spacing="8" HBox.hgrow="ALWAYS" minWidth="200">
                 <Label text="Total Revenue" styleClass="stat-label"/>
                 <Label fx:id="totalRevenueLabel" styleClass="stat-value"/>
             </VBox>
-            <VBox styleClass="card, stat-card" HBox.hgrow="ALWAYS">
+            <VBox styleClass="card" spacing="8" HBox.hgrow="ALWAYS" minWidth="190">
                 <Label text="Parts / Service" styleClass="stat-label"/>
                 <Label fx:id="partsServiceLabel" styleClass="stat-detail"/>
             </VBox>
-            <VBox styleClass="card, stat-card" HBox.hgrow="ALWAYS">
+            <VBox styleClass="card" spacing="8" HBox.hgrow="ALWAYS" minWidth="190">
                 <Label text="Cash / Card" styleClass="stat-label"/>
                 <Label fx:id="cashCardLabel" styleClass="stat-detail"/>
             </VBox>
         </HBox>
 
-        <!-- Completed repairs + chart -->
-        <HBox spacing="16">
-            <VBox styleClass="card" spacing="10" HBox.hgrow="ALWAYS">
+        <!-- Completed repairs (full width) -->
+        <VBox styleClass="card" spacing="14">
+            <VBox spacing="2">
                 <Label text="Completed (Paid) Repairs &amp; Revenue" styleClass="card-title"/>
-                <TableView fx:id="completedTable" prefHeight="280">
-                    <placeholder>
-                        <Label text="No paid repairs in this period."/>
-                    </placeholder>
-                    <columnResizePolicy>
-                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN"/>
-                    </columnResizePolicy>
-                    <columns>
-                        <TableColumn text="Invoice" prefWidth="70">
-                            <cellValueFactory><PropertyValueFactory property="invoiceId"/></cellValueFactory>
-                        </TableColumn>
-                        <TableColumn text="Repair" prefWidth="60">
-                            <cellValueFactory><PropertyValueFactory property="repairId"/></cellValueFactory>
-                        </TableColumn>
-                        <TableColumn text="Customer" prefWidth="110">
-                            <cellValueFactory><PropertyValueFactory property="customerName"/></cellValueFactory>
-                        </TableColumn>
-                        <TableColumn text="Paid On" prefWidth="85">
-                            <cellValueFactory><PropertyValueFactory property="paidDate"/></cellValueFactory>
-                        </TableColumn>
-                        <TableColumn fx:id="completedStatusColumn" text="Status" prefWidth="120">
-                            <cellValueFactory><PropertyValueFactory property="status"/></cellValueFactory>
-                        </TableColumn>
-                        <TableColumn fx:id="partsTotalColumn" text="Parts" prefWidth="85" styleClass="numeric-column">
-                            <cellValueFactory><PropertyValueFactory property="partsTotal"/></cellValueFactory>
-                        </TableColumn>
-                        <TableColumn fx:id="serviceChargeColumn" text="Service" prefWidth="85" styleClass="numeric-column">
-                            <cellValueFactory><PropertyValueFactory property="serviceCharge"/></cellValueFactory>
-                        </TableColumn>
-                        <TableColumn fx:id="grandTotalColumn" text="Total" prefWidth="95" styleClass="numeric-column">
-                            <cellValueFactory><PropertyValueFactory property="grandTotal"/></cellValueFactory>
-                        </TableColumn>
-                    </columns>
-                </TableView>
+                <Label text="Invoices paid in the selected period" styleClass="hint-label"/>
             </VBox>
-
-            <VBox styleClass="card" spacing="6" prefWidth="360" minWidth="320">
-                <Label text="Repairs by Status" styleClass="card-title"/>
-                <Label text="Repairs received in the selected period" styleClass="hint-label"/>
-                <BarChart fx:id="statusChart" legendVisible="false" animated="false" prefHeight="270">
-                    <xAxis>
-                        <CategoryAxis tickLabelRotation="-35"/>
-                    </xAxis>
-                    <yAxis>
-                        <NumberAxis fx:id="countAxis" label="Repairs" minorTickVisible="false"/>
-                    </yAxis>
-                </BarChart>
-            </VBox>
-        </HBox>
-
-        <!-- Low stock -->
-        <VBox styleClass="card" spacing="10">
-            <HBox spacing="10" alignment="CENTER_LEFT">
-                <Label text="Low-Stock Spare Parts" styleClass="card-title"/>
-                <Label fx:id="lowStockCountLabel" styleClass="hint-label"/>
-            </HBox>
-            <TableView fx:id="lowStockTable" prefHeight="200">
+            <TableView fx:id="completedTable" prefHeight="250">
                 <placeholder>
-                    <Label text="All parts are above their reorder level."/>
+                    <Label text="No paid repairs in this period."/>
                 </placeholder>
                 <columnResizePolicy>
                     <TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN"/>
                 </columnResizePolicy>
                 <columns>
-                    <TableColumn text="Part ID" prefWidth="80">
-                        <cellValueFactory><PropertyValueFactory property="partId"/></cellValueFactory>
+                    <TableColumn text="Invoice" minWidth="95" prefWidth="85">
+                        <cellValueFactory><PropertyValueFactory property="invoiceId"/></cellValueFactory>
                     </TableColumn>
-                    <TableColumn text="Part Name" prefWidth="200">
-                        <cellValueFactory><PropertyValueFactory property="partName"/></cellValueFactory>
+                    <TableColumn text="Customer" prefWidth="140">
+                        <cellValueFactory><PropertyValueFactory property="customerName"/></cellValueFactory>
                     </TableColumn>
-                    <TableColumn text="Category" prefWidth="120">
-                        <cellValueFactory><PropertyValueFactory property="category"/></cellValueFactory>
+                    <TableColumn text="Paid On" minWidth="105" prefWidth="100">
+                        <cellValueFactory><PropertyValueFactory property="paidDate"/></cellValueFactory>
                     </TableColumn>
-                    <TableColumn text="Compatible Device" prefWidth="160">
-                        <cellValueFactory><PropertyValueFactory property="compatibleDevice"/></cellValueFactory>
+                    <TableColumn text="Method" minWidth="85" prefWidth="75">
+                        <cellValueFactory><PropertyValueFactory property="paymentMethod"/></cellValueFactory>
                     </TableColumn>
-                    <TableColumn fx:id="lowStockPriceColumn" text="Unit Price" prefWidth="100" styleClass="numeric-column">
-                        <cellValueFactory><PropertyValueFactory property="unitPrice"/></cellValueFactory>
+                    <TableColumn fx:id="completedStatusColumn" text="Status" minWidth="175" prefWidth="150">
+                        <cellValueFactory><PropertyValueFactory property="status"/></cellValueFactory>
                     </TableColumn>
-                    <TableColumn text="Stock" prefWidth="70" styleClass="numeric-column">
-                        <cellValueFactory><PropertyValueFactory property="stockQuantity"/></cellValueFactory>
+                    <TableColumn fx:id="partsTotalColumn" text="Parts" minWidth="100" prefWidth="100" styleClass="numeric-column">
+                        <cellValueFactory><PropertyValueFactory property="partsTotal"/></cellValueFactory>
                     </TableColumn>
-                    <TableColumn text="Reorder Level" prefWidth="100" styleClass="numeric-column">
-                        <cellValueFactory><PropertyValueFactory property="reorderLevel"/></cellValueFactory>
+                    <TableColumn fx:id="serviceChargeColumn" text="Service" minWidth="100" prefWidth="100" styleClass="numeric-column">
+                        <cellValueFactory><PropertyValueFactory property="serviceCharge"/></cellValueFactory>
+                    </TableColumn>
+                    <TableColumn fx:id="grandTotalColumn" text="Total (LKR)" minWidth="115" prefWidth="110" styleClass="numeric-column">
+                        <cellValueFactory><PropertyValueFactory property="grandTotal"/></cellValueFactory>
                     </TableColumn>
                 </columns>
             </TableView>
         </VBox>
+
+        <HBox spacing="16">
+            <!-- Chart: repairs by status -->
+            <VBox styleClass="card" spacing="10" prefWidth="420" minWidth="380">
+                <VBox spacing="2">
+                    <Label text="Repairs by Status" styleClass="card-title"/>
+                    <Label text="Repairs received in the selected period" styleClass="hint-label"/>
+                </VBox>
+                <BarChart fx:id="statusChart" legendVisible="false" animated="false" prefHeight="260"
+                          barGap="0" categoryGap="10">
+                    <xAxis>
+                        <NumberAxis fx:id="countAxis" minorTickVisible="false" tickMarkVisible="false"/>
+                    </xAxis>
+                    <yAxis>
+                        <CategoryAxis tickMarkVisible="false"/>
+                    </yAxis>
+                </BarChart>
+            </VBox>
+
+            <!-- Low stock -->
+            <VBox styleClass="card" spacing="14" HBox.hgrow="ALWAYS">
+                <VBox spacing="2">
+                    <Label text="Low-Stock Spare Parts" styleClass="card-title"/>
+                    <Label fx:id="lowStockCountLabel" styleClass="hint-label"/>
+                </VBox>
+                <TableView fx:id="lowStockTable" prefHeight="260">
+                    <placeholder>
+                        <Label text="All parts are above their reorder level."/>
+                    </placeholder>
+                    <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN"/>
+                    </columnResizePolicy>
+                    <columns>
+                        <TableColumn text="Part ID" minWidth="80" prefWidth="70">
+                            <cellValueFactory><PropertyValueFactory property="partId"/></cellValueFactory>
+                        </TableColumn>
+                        <TableColumn text="Part Name" prefWidth="170">
+                            <cellValueFactory><PropertyValueFactory property="partName"/></cellValueFactory>
+                        </TableColumn>
+                        <TableColumn fx:id="lowStockPriceColumn" text="Unit Price" minWidth="100" prefWidth="90" styleClass="numeric-column">
+                            <cellValueFactory><PropertyValueFactory property="unitPrice"/></cellValueFactory>
+                        </TableColumn>
+                        <TableColumn text="Stock" minWidth="70" prefWidth="60" styleClass="numeric-column">
+                            <cellValueFactory><PropertyValueFactory property="stockQuantity"/></cellValueFactory>
+                        </TableColumn>
+                        <TableColumn text="Reorder" minWidth="80" prefWidth="70" styleClass="numeric-column">
+                            <cellValueFactory><PropertyValueFactory property="reorderLevel"/></cellValueFactory>
+                        </TableColumn>
+                    </columns>
+                </TableView>
+            </VBox>
+        </HBox>
     </VBox>
 </ScrollPane>

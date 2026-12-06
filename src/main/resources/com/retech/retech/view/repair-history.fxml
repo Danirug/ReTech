@@ -38,7 +38,7 @@
                 <TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN"/>
             </columnResizePolicy>
             <columns>
-                <TableColumn text="Repair ID" prefWidth="75">
+                <TableColumn text="Repair ID" minWidth="95" prefWidth="75">
                     <cellValueFactory><PropertyValueFactory property="repairId"/></cellValueFactory>
                 </TableColumn>
                 <TableColumn text="Device" prefWidth="200">
@@ -47,16 +47,16 @@
                 <TableColumn text="Customer" prefWidth="140">
                     <cellValueFactory><PropertyValueFactory property="customerName"/></cellValueFactory>
                 </TableColumn>
-                <TableColumn text="Received" prefWidth="90">
+                <TableColumn text="Received" minWidth="105" prefWidth="90">
                     <cellValueFactory><PropertyValueFactory property="receivedDate"/></cellValueFactory>
                 </TableColumn>
-                <TableColumn text="Est. Completion" prefWidth="105">
+                <TableColumn text="Est. Completion" minWidth="125" prefWidth="105">
                     <cellValueFactory><PropertyValueFactory property="estimatedCompletionDate"/></cellValueFactory>
                 </TableColumn>
-                <TableColumn fx:id="statusColumn" text="Status" prefWidth="140">
+                <TableColumn fx:id="statusColumn" text="Status" minWidth="175" prefWidth="140">
                     <cellValueFactory><PropertyValueFactory property="status"/></cellValueFactory>
                 </TableColumn>
-                <TableColumn fx:id="invoiceTotalColumn" text="Invoice Total (LKR)" prefWidth="130"
+                <TableColumn fx:id="invoiceTotalColumn" text="Invoice Total (LKR)" minWidth="150" prefWidth="130"
                              styleClass="numeric-column">
                     <cellValueFactory><PropertyValueFactory property="invoiceTotal"/></cellValueFactory>
                 </TableColumn>
@@ -79,20 +79,20 @@
                     <ColumnConstraints hgrow="ALWAYS"/>
                 </columnConstraints>
                 <Label text="Customer" styleClass="field-label" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-                <Label fx:id="customerLabel" wrapText="true" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label fx:id="customerLabel" wrapText="true" minHeight="-Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
                 <Label text="Device" styleClass="field-label" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
-                <Label fx:id="deviceLabel" wrapText="true" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                <Label fx:id="deviceLabel" wrapText="true" minHeight="-Infinity" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
                 <Label text="Technician" styleClass="field-label" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
-                <Label fx:id="technicianLabel" wrapText="true" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                <Label fx:id="technicianLabel" wrapText="true" minHeight="-Infinity" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
                 <Label text="Fault" styleClass="field-label" GridPane.rowIndex="3" GridPane.columnIndex="0"
                        GridPane.valignment="TOP"/>
-                <Label fx:id="faultLabel" wrapText="true" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                <Label fx:id="faultLabel" wrapText="true" minHeight="-Infinity" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
                 <Label text="Diagnosis" styleClass="field-label" GridPane.rowIndex="4" GridPane.columnIndex="0"
                        GridPane.valignment="TOP"/>
-                <Label fx:id="diagnosisLabel" wrapText="true" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                <Label fx:id="diagnosisLabel" wrapText="true" minHeight="-Infinity" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
                 <Label text="Notes" styleClass="field-label" GridPane.rowIndex="5" GridPane.columnIndex="0"
                        GridPane.valignment="TOP"/>
-                <Label fx:id="notesLabel" wrapText="true" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+                <Label fx:id="notesLabel" wrapText="true" minHeight="-Infinity" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
                 <Label text="Service Charge" styleClass="field-label" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
                 <Label fx:id="serviceChargeLabel" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
                 <Label text="Invoice" styleClass="field-label" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
@@ -112,13 +112,13 @@
                         <TableColumn text="Part" prefWidth="170">
                             <cellValueFactory><PropertyValueFactory property="partName"/></cellValueFactory>
                         </TableColumn>
-                        <TableColumn text="Qty" prefWidth="45" styleClass="numeric-column">
+                        <TableColumn text="Qty" minWidth="55" prefWidth="45" styleClass="numeric-column">
                             <cellValueFactory><PropertyValueFactory property="quantity"/></cellValueFactory>
                         </TableColumn>
-                        <TableColumn fx:id="unitPriceColumn" text="Price" prefWidth="90" styleClass="numeric-column">
+                        <TableColumn fx:id="unitPriceColumn" text="Price" minWidth="95" prefWidth="90" styleClass="numeric-column">
                             <cellValueFactory><PropertyValueFactory property="unitPrice"/></cellValueFactory>
                         </TableColumn>
-                        <TableColumn fx:id="lineTotalColumn" text="Line Total" prefWidth="90" styleClass="numeric-column">
+                        <TableColumn fx:id="lineTotalColumn" text="Line Total" minWidth="105" prefWidth="90" styleClass="numeric-column">
                             <cellValueFactory><PropertyValueFactory property="lineTotal"/></cellValueFactory>
                         </TableColumn>
                     </columns>

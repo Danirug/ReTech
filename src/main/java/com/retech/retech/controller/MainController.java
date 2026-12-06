@@ -25,14 +25,29 @@ public class MainController {
     @FXML
     private Label userLabel;
     @FXML
+    private Label avatarLabel;
+    @FXML
     private StackPane contentArea;
 
     private Button activeButton;
 
     @FXML
     private void initialize() {
-        userLabel.setText("Logged in as " + Session.getCurrentUser().getFullName());
+        String fullName = Session.getCurrentUser().getFullName();
+        userLabel.setText(fullName);
+        avatarLabel.setText(initials(fullName));
         showPage(dashboardButton);
+    }
+
+    /** "Demo Administrator" -> "DA" */
+    private String initials(String fullName) {
+        StringBuilder initials = new StringBuilder();
+        for (String word : fullName.trim().split("\\s+")) {
+            if (!word.isEmpty() && initials.length() < 2) {
+                initials.append(Character.toUpperCase(word.charAt(0)));
+            }
+        }
+        return initials.toString();
     }
 
     @FXML

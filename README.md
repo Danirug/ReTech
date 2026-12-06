@@ -111,3 +111,6 @@ between the layers.
 ## Technologies
 
 Java 21 · JavaFX 21 (FXML, CSS, Charts) · SQLite via `sqlite-jdbc` · Maven
+
+The UI uses the bundled [Inter](https://rsms.me/inter/) font (SIL Open Font License, see
+`src/main/resources/com/retech/retech/fonts/Inter-OFL-LICENSE.txt`).

@@ -1,86 +1,383 @@
-/* ReTech shared stylesheet */
+/* =====================================================================
+   ReTech stylesheet
+   Colours are defined once on .root and reused everywhere below.
+   ===================================================================== */
+
+/* Inter ships each weight as its own family: "Inter" (regular/bold), "Inter Medium" and
+   "Inter SemiBold". Medium and semibold text therefore set the family instead of a weight. */
 
 .root {
-    -fx-font-family: "System";
+    -fx-font-family: "Inter";
     -fx-font-size: 13px;
-    -rt-primary: #1f4e79;
-    -rt-primary-dark: #163a5c;
-    -rt-danger: #c0392b;
-    -fx-background-color: #f4f6f9;
+    -fx-background-color: #f4f6fa;
+
+    /* Brand and text colours */
+    -rt-primary: #2563eb;
+    -rt-primary-hover: #1d4ed8;
+    -rt-primary-soft: #eff4ff;
+    -rt-text: #101828;
+    -rt-text-secondary: #475467;
+    -rt-text-muted: #667085;
+    -rt-text-faint: #98a2b3;
+    -rt-border: #e4e7ec;
+    -rt-border-strong: #d0d5dd;
+    -rt-surface: #ffffff;
+    -rt-surface-subtle: #f9fafb;
+    -rt-danger: #d92d20;
+    -rt-danger-soft: #fef3f2;
+    -rt-success: #079455;
+    -rt-success-soft: #ecfdf3;
+
+    /* Override JavaFX's built-in (Modena) colours so standard controls match. */
+    -fx-accent: -rt-primary;
+    -fx-focus-color: -rt-primary;
+    -fx-faint-focus-color: rgba(37, 99, 235, 0.15);
+    -fx-selection-bar: #e8efff;
+    -fx-selection-bar-non-focused: #eef2fb;
+    -fx-cell-focus-inner-border: transparent;
+    -fx-text-base-color: -rt-text;
 }
 
-/* ---------- Login ---------- */
+/* ---------------------------------------------------------------- Typography */
+
+.page-heading {
+    -fx-font-size: 22px;
+    -fx-font-weight: 700;
+    -fx-text-fill: -rt-text;
+}
+
+.page-subheading,
+.placeholder-label {
+    -fx-font-size: 13.5px;
+    -fx-text-fill: -rt-text-muted;
+}
+
+.card-title {
+    -fx-font-size: 15px;
+    -fx-font-family: "Inter SemiBold";
+    -fx-text-fill: -rt-text;
+}
+
+.field-label {
+    -fx-font-size: 12.5px;
+    -fx-font-family: "Inter SemiBold";
+    -fx-text-fill: #344054;
+}
+
+.value-label {
+    -fx-text-fill: -rt-text;
+}
+
+.hint-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: -rt-text-muted;
+}
+
+.error-label {
+    -fx-font-size: 12.5px;
+    -fx-text-fill: -rt-danger;
+}
+
+.total-label {
+    -fx-font-size: 20px;
+    -fx-font-weight: 700;
+    -fx-text-fill: -rt-primary;
+}
+
+/* ---------------------------------------------------------------- Login */
 
 .login-root {
-    -fx-background-color: linear-gradient(to bottom right, #1f4e79, #2e86c1);
+    -fx-background-color: linear-gradient(to bottom right, #0f172a 0%, #1e3a8a 60%, #2563eb 100%);
 }
 
 .login-card {
     -fx-background-color: white;
-    -fx-background-radius: 10;
-    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.25), 20, 0, 0, 4);
+    -fx-background-radius: 16;
+    -fx-effect: dropshadow(gaussian, rgba(2, 6, 23, 0.35), 40, 0, 0, 12);
 }
 
 .login-title {
-    -fx-font-size: 28px;
-    -fx-font-weight: bold;
-    -fx-text-fill: -rt-primary;
+    -fx-font-size: 24px;
+    -fx-font-weight: 700;
+    -fx-text-fill: -rt-text;
 }
 
 .login-subtitle {
-    -fx-text-fill: #5d6d7e;
+    -fx-font-size: 13.5px;
+    -fx-text-fill: -rt-text-muted;
 }
 
-.field-label {
-    -fx-font-weight: bold;
-    -fx-text-fill: #34495e;
+.login-footer {
+    -fx-font-size: 12px;
+    -fx-text-fill: rgba(255, 255, 255, 0.6);
 }
 
-.error-label {
-    -fx-text-fill: -rt-danger;
-    -fx-min-height: 18px;
+/* Square logo mark with the letter R, used on the login card and in the sidebar. */
+.logo-mark {
+    -fx-background-color: linear-gradient(to bottom right, #3b82f6, #1d4ed8);
+    -fx-background-radius: 10;
+    -fx-min-width: 36;
+    -fx-min-height: 36;
+    -fx-max-width: 36;
+    -fx-max-height: 36;
 }
 
-/* ---------- Buttons ---------- */
+.logo-mark-large {
+    -fx-background-radius: 12;
+    -fx-min-width: 44;
+    -fx-min-height: 44;
+    -fx-max-width: 44;
+    -fx-max-height: 44;
+}
+
+.logo-letter {
+    -fx-text-fill: white;
+    -fx-font-size: 18px;
+    -fx-font-weight: 700;
+}
+
+.logo-mark-large .logo-letter {
+    -fx-font-size: 22px;
+}
+
+/* ---------------------------------------------------------------- Inputs */
+
+.text-field,
+.password-field,
+.combo-box-base {
+    -fx-background-color: -rt-border-strong, white;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 8, 7;
+    -fx-padding: 8 12;
+    -fx-text-fill: -rt-text;
+    -fx-prompt-text-fill: -rt-text-faint;
+    -fx-highlight-fill: #c7d7fe;
+    -fx-highlight-text-fill: -rt-text;
+}
+
+.text-field:hover,
+.password-field:hover,
+.combo-box-base:hover {
+    -fx-background-color: #98a2b3, white;
+}
+
+/* Focus: blue border plus a soft outer ring. */
+.text-field:focused,
+.password-field:focused,
+.combo-box-base:focused,
+.combo-box-base:showing {
+    -fx-background-color: rgba(37, 99, 235, 0.18), -rt-primary, white;
+    -fx-background-insets: -3, 0, 1;
+    -fx-background-radius: 11, 8, 7;
+}
+
+.text-area {
+    -fx-background-color: -rt-border-strong, white;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 8, 7;
+    -fx-padding: 1;
+    -fx-text-fill: -rt-text;
+    -fx-prompt-text-fill: -rt-text-faint;
+}
+
+.text-area:focused {
+    -fx-background-color: rgba(37, 99, 235, 0.18), -rt-primary, white;
+    -fx-background-insets: -3, 0, 1;
+    -fx-background-radius: 11, 8, 7;
+}
+
+.text-area .content {
+    -fx-background-color: white;
+    -fx-background-radius: 7;
+    -fx-padding: 7 11;
+}
+
+.text-area .scroll-pane,
+.text-area .scroll-pane .viewport {
+    -fx-background-color: transparent;
+}
+
+.text-input:disabled,
+.combo-box-base:disabled {
+    -fx-opacity: 0.6;
+}
+
+/* Read-only ID fields, e.g. the auto-generated Customer ID. */
+.read-only-field,
+.read-only-field:focused,
+.read-only-field:hover {
+    -fx-background-color: -rt-border, #f2f4f7;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 8, 7;
+    -fx-text-fill: #344054;
+    -fx-font-family: "Inter SemiBold";
+}
+
+/* ComboBox and DatePicker: same look as the text fields. */
+.combo-box-base > .arrow-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0 2 0 8;
+}
+
+.combo-box-base > .arrow-button > .arrow {
+    -fx-background-color: -rt-text-muted;
+}
+
+.combo-box > .list-cell {
+    -fx-padding: 0;
+    -fx-text-fill: -rt-text;
+    -fx-background-color: transparent;
+}
+
+.combo-box .list-cell:empty {
+    -fx-text-fill: -rt-text-faint;
+}
+
+.date-picker {
+    -fx-padding: 0 12 0 0;
+}
+
+.date-picker > .text-field {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 8 12;
+}
+
+/* Dropdown lists */
+.combo-box-popup > .list-view {
+    -fx-background-color: -rt-border, white;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 8;
+    -fx-padding: 4;
+    -fx-effect: dropshadow(gaussian, rgba(16, 24, 40, 0.12), 16, 0, 0, 6);
+}
+
+.combo-box-popup > .list-view > .virtual-flow > .clipped-container > .sheet > .list-cell {
+    -fx-padding: 8 10;
+    -fx-background-color: transparent;
+    -fx-background-radius: 6;
+    -fx-text-fill: -rt-text;
+}
+
+.combo-box-popup > .list-view > .virtual-flow > .clipped-container > .sheet > .list-cell:hover {
+    -fx-background-color: #f2f4f7;
+}
+
+.combo-box-popup > .list-view > .virtual-flow > .clipped-container > .sheet > .list-cell:selected {
+    -fx-background-color: -rt-primary-soft;
+    -fx-text-fill: -rt-primary;
+    -fx-font-family: "Inter SemiBold";
+}
+
+/* ---------------------------------------------------------------- Buttons */
+
+.btn-primary,
+.btn-secondary,
+.btn-danger,
+.btn-success {
+    -fx-background-radius: 8;
+    -fx-padding: 9 16;
+    -fx-font-size: 13px;
+    -fx-font-family: "Inter SemiBold";
+    -fx-cursor: hand;
+}
 
 .btn-primary {
     -fx-background-color: -rt-primary;
     -fx-text-fill: white;
-    -fx-font-weight: bold;
-    -fx-background-radius: 5;
-    -fx-cursor: hand;
 }
 
 .btn-primary:hover {
-    -fx-background-color: -rt-primary-dark;
+    -fx-background-color: -rt-primary-hover;
+}
+
+.btn-primary:pressed {
+    -fx-background-color: #1e40af;
 }
 
 .btn-secondary {
-    -fx-background-color: #e5e8ec;
-    -fx-text-fill: #2c3e50;
-    -fx-background-radius: 5;
-    -fx-cursor: hand;
+    -fx-background-color: -rt-border-strong, white;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 8, 7;
+    -fx-text-fill: #344054;
 }
 
 .btn-secondary:hover {
-    -fx-background-color: #d5d9de;
+    -fx-background-color: -rt-border-strong, -rt-surface-subtle;
 }
 
-/* ---------- Main window ---------- */
+.btn-secondary:pressed {
+    -fx-background-color: -rt-border-strong, #f2f4f7;
+}
+
+.btn-danger {
+    -fx-background-color: -rt-danger;
+    -fx-text-fill: white;
+}
+
+.btn-danger:hover {
+    -fx-background-color: #b42318;
+}
+
+.btn-success {
+    -fx-background-color: -rt-success;
+    -fx-text-fill: white;
+}
+
+.btn-success:hover {
+    -fx-background-color: #067647;
+}
+
+.btn-primary:disabled,
+.btn-secondary:disabled,
+.btn-danger:disabled,
+.btn-success:disabled {
+    -fx-opacity: 0.4;
+}
+
+/* Keyboard focus ring for buttons */
+.btn-primary:focused,
+.btn-danger:focused,
+.btn-success:focused {
+    -fx-effect: dropshadow(gaussian, rgba(37, 99, 235, 0.35), 0, 0, 0, 0);
+}
+
+/* ---------------------------------------------------------------- Main window */
 
 .top-bar {
     -fx-background-color: white;
-    -fx-border-color: transparent transparent #dde1e6 transparent;
+    -fx-border-color: transparent transparent -rt-border transparent;
+    -fx-min-height: 64;
 }
 
 .top-bar-title {
     -fx-font-size: 18px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #2c3e50;
+    -fx-font-weight: 700;
+    -fx-text-fill: -rt-text;
 }
 
 .top-bar-user {
-    -fx-text-fill: #5d6d7e;
+    -fx-font-size: 13px;
+    -fx-font-family: "Inter SemiBold";
+    -fx-text-fill: -rt-text;
+}
+
+.top-bar-role {
+    -fx-font-size: 11.5px;
+    -fx-text-fill: -rt-text-muted;
+}
+
+.avatar {
+    -fx-background-color: -rt-primary-soft;
+    -fx-background-radius: 18;
+    -fx-min-width: 36;
+    -fx-min-height: 36;
+    -fx-max-width: 36;
+    -fx-max-height: 36;
+    -fx-alignment: center;
+    -fx-text-fill: -rt-primary;
+    -fx-font-weight: 700;
+    -fx-font-size: 13px;
 }
 
 .content-area {
@@ -88,182 +385,43 @@
     -fx-padding: 24;
 }
 
-.page-heading {
-    -fx-font-size: 22px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #2c3e50;
-}
-
-.page-subheading,
-.placeholder-label {
-    -fx-text-fill: #5d6d7e;
-    -fx-font-size: 14px;
-}
-
-/* ---------- Cards and forms ---------- */
-
-.card {
-    -fx-background-color: white;
-    -fx-background-radius: 8;
-    -fx-padding: 18;
-    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.08), 8, 0, 0, 2);
-}
-
-.card-title {
-    -fx-font-size: 15px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #2c3e50;
-}
-
-.read-only-field {
-    -fx-background-color: #eef1f4;
-    -fx-text-fill: #34495e;
-    -fx-font-weight: bold;
-}
-
-.btn-danger {
-    -fx-background-color: -rt-danger;
-    -fx-text-fill: white;
-    -fx-font-weight: bold;
-    -fx-background-radius: 5;
-    -fx-cursor: hand;
-}
-
-.btn-danger:hover {
-    -fx-background-color: #a93226;
-}
-
-.btn-success {
-    -fx-background-color: #1e8449;
-    -fx-text-fill: white;
-    -fx-font-weight: bold;
-    -fx-background-radius: 5;
-    -fx-cursor: hand;
-}
-
-.btn-success:hover {
-    -fx-background-color: #196f3d;
-}
-
-.hint-label {
-    -fx-text-fill: #8a94a0;
-    -fx-font-size: 12px;
-}
-
-/* ---------- Tables ---------- */
-
-.numeric-column {
-    -fx-alignment: center-right;
-}
-
-/* Rows for parts at or below their reorder level (set by SparePartController). */
-.table-row-cell:low-stock {
-    -fx-background-color: #fdecea;
-}
-
-.table-row-cell:low-stock .table-cell {
-    -fx-text-fill: #a93226;
-}
-
-.table-row-cell:low-stock:selected {
-    -fx-background-color: -fx-selection-bar;
-}
-
-.table-row-cell:low-stock:selected .table-cell {
-    -fx-text-fill: white;
-}
-
-/* ---------- Repair status colours (StatusTableCell / status labels) ---------- */
-
-.badge {
-    -fx-padding: 4 10;
-    -fx-background-radius: 12;
-    -fx-font-weight: bold;
-}
-
-.status-received {
-    -fx-text-fill: #2471a3;
-}
-
-.status-diagnosing {
-    -fx-text-fill: #b9770e;
-}
-
-.status-in-progress {
-    -fx-text-fill: #7d3c98;
-}
-
-.status-ready-for-collection {
-    -fx-text-fill: #1e8449;
-    -fx-font-weight: bold;
-}
-
-.status-collected {
-    -fx-text-fill: #5d6d7e;
-}
-
-.status-cancelled {
-    -fx-text-fill: #c0392b;
-}
-
-/* Keep text readable on the blue selection bar. */
-.table-row-cell:selected .table-cell {
-    -fx-text-fill: white;
-}
-
-.badge.status-received {
-    -fx-background-color: #d6eaf8;
-}
-
-.badge.status-diagnosing {
-    -fx-background-color: #fdebd0;
-}
-
-.badge.status-in-progress {
-    -fx-background-color: #ebdef0;
-}
-
-.badge.status-ready-for-collection {
-    -fx-background-color: #d5f5e3;
-}
-
-.badge.status-collected {
-    -fx-background-color: #e5e8ec;
-}
-
-.badge.status-cancelled {
-    -fx-background-color: #fadbd8;
-}
-
-/* ---------- Sidebar ---------- */
+/* ---------------------------------------------------------------- Sidebar */
 
 .sidebar {
-    -fx-background-color: #1f2d3d;
+    -fx-background-color: #0f172a;
 }
 
 .sidebar-title {
-    -fx-font-size: 24px;
-    -fx-font-weight: bold;
+    -fx-font-size: 18px;
+    -fx-font-weight: 700;
     -fx-text-fill: white;
-    -fx-padding: 0 0 0 8;
 }
 
 .sidebar-subtitle {
-    -fx-text-fill: #8fa3b8;
-    -fx-padding: 0 0 0 8;
+    -fx-font-size: 11.5px;
+    -fx-text-fill: #94a3b8;
+}
+
+.sidebar-section {
+    -fx-font-size: 11px;
+    -fx-font-family: "Inter SemiBold";
+    -fx-text-fill: #64748b;
+    -fx-padding: 0 0 4 12;
 }
 
 .nav-button {
     -fx-background-color: transparent;
-    -fx-text-fill: #c9d3dd;
+    -fx-text-fill: #cbd5e1;
+    -fx-font-size: 13px;
+    -fx-font-family: "Inter Medium";
     -fx-alignment: center-left;
-    -fx-padding: 9 12;
-    -fx-background-radius: 6;
+    -fx-padding: 10 12;
+    -fx-background-radius: 8;
     -fx-cursor: hand;
 }
 
 .nav-button:hover {
-    -fx-background-color: #2c3e50;
+    -fx-background-color: #1e293b;
     -fx-text-fill: white;
 }
 
@@ -271,92 +429,218 @@
 .nav-button-active:hover {
     -fx-background-color: -rt-primary;
     -fx-text-fill: white;
-    -fx-font-weight: bold;
+    -fx-font-family: "Inter SemiBold";
 }
 
 .logout-button {
-    -fx-background-color: transparent;
-    -fx-border-color: #c0392b;
-    -fx-border-radius: 6;
-    -fx-background-radius: 6;
-    -fx-text-fill: #e6a39b;
-    -fx-padding: 8 12;
+    -fx-background-color: #1e293b;
+    -fx-background-radius: 8;
+    -fx-text-fill: #e2e8f0;
+    -fx-font-size: 13px;
+    -fx-font-family: "Inter Medium";
+    -fx-alignment: center-left;
+    -fx-padding: 10 12;
     -fx-cursor: hand;
 }
 
 .logout-button:hover {
-    -fx-background-color: #c0392b;
-    -fx-text-fill: white;
+    -fx-background-color: rgba(239, 68, 68, 0.18);
+    -fx-text-fill: #fca5a5;
 }
 
-/* ---------- Totals ---------- */
+/* ---------------------------------------------------------------- Cards */
 
-.total-label {
-    -fx-font-size: 18px;
-    -fx-font-weight: bold;
-    -fx-text-fill: -rt-primary;
+.card {
+    -fx-background-color: -rt-border, white;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 12, 11;
+    -fx-padding: 20;
+    -fx-effect: dropshadow(gaussian, rgba(16, 24, 40, 0.05), 6, 0, 0, 1);
 }
 
-/* ---------- Invoice & payment ---------- */
-
-.paid-label {
-    -fx-text-fill: #1e8449;
-    -fx-font-weight: bold;
-}
-
-.unpaid-label {
-    -fx-text-fill: #b9770e;
-    -fx-font-weight: bold;
-}
-
-.invoice-scroll,
-.invoice-scroll > .viewport {
-    -fx-background-color: #e9ecef;
-}
-
-.invoice {
-    -fx-background-color: white;
-}
-
-.invoice-brand {
-    -fx-font-size: 26px;
-    -fx-font-weight: bold;
-    -fx-text-fill: -rt-primary;
-}
-
-.invoice-title {
-    -fx-font-size: 22px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #2c3e50;
-}
-
-.invoice-total {
-    -fx-font-size: 15px;
-    -fx-font-weight: bold;
-}
-
-/* ---------- Summary cards (reports, dashboard) ---------- */
-
+/* Summary cards (dashboard and reports) */
 .stat-card {
-    -fx-spacing: 6;
+    -fx-spacing: 14;
+    -fx-alignment: center-left;
     -fx-min-width: 150;
 }
 
 .stat-label {
-    -fx-text-fill: #5d6d7e;
-    -fx-font-size: 13px;
+    -fx-font-size: 12.5px;
+    -fx-font-family: "Inter Medium";
+    -fx-text-fill: -rt-text-muted;
 }
 
 .stat-value {
     -fx-font-size: 24px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #2c3e50;
+    -fx-font-weight: 700;
+    -fx-text-fill: -rt-text;
 }
 
 .stat-detail {
     -fx-font-size: 13px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #2c3e50;
+    -fx-font-family: "Inter SemiBold";
+    -fx-text-fill: -rt-text;
+    -fx-line-spacing: 3;
+}
+
+/* Low-stock dashboard card when at least one part needs reordering. */
+.stat-card-warning {
+    -fx-background-color: #fecdca, #fffbfa;
+}
+
+.stat-card-warning .stat-value {
+    -fx-text-fill: -rt-danger;
+}
+
+/* ---------------------------------------------------------------- Tables */
+
+.table-view {
+    -fx-background-color: -rt-border, white;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 10, 9;
+    -fx-padding: 1;
+    -fx-table-cell-border-color: transparent;
+}
+
+.table-view:focused {
+    -fx-background-color: -rt-border, white;
+    -fx-background-insets: 0, 1;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: -rt-surface-subtle;
+    -fx-background-radius: 9 9 0 0;
+    -fx-border-color: transparent transparent -rt-border transparent;
+}
+
+.table-view .column-header,
+.table-view .column-header-background .filler {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-size: 40;
+}
+
+.table-view .column-header .label {
+    -fx-font-size: 12px;
+    -fx-font-family: "Inter SemiBold";
+    -fx-text-fill: -rt-text-secondary;
+    -fx-alignment: center-left;
+    -fx-padding: 0 12;
+}
+
+.table-view .column-header.numeric-column .label {
+    -fx-alignment: center-right;
+}
+
+.table-view .column-drag-header,
+.table-view .column-overlay {
+    -fx-background-color: rgba(37, 99, 235, 0.08);
+}
+
+.table-row-cell {
+    -fx-background-color: white;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent transparent #f2f4f7 transparent;
+    -fx-cell-size: 42;
+    -fx-text-fill: -rt-text;
+}
+
+.table-row-cell:filled:hover {
+    -fx-background-color: -rt-surface-subtle;
+}
+
+.table-row-cell:filled:selected,
+.table-row-cell:filled:selected:hover {
+    -fx-background-color: #e8efff;
+}
+
+/* Rows below the last record: plain white, no lines. */
+.table-row-cell:empty,
+.table-row-cell:empty:hover {
+    -fx-background-color: white;
+    -fx-border-color: transparent;
+}
+
+.table-cell {
+    -fx-padding: 0 12;
+    -fx-text-fill: #344054;
+    -fx-alignment: center-left;
+    -fx-border-color: transparent;
+}
+
+.table-row-cell:selected .table-cell {
+    -fx-text-fill: -rt-text;
+}
+
+.table-cell.numeric-column {
+    -fx-alignment: center-right;
+}
+
+.table-view .placeholder .label {
+    -fx-text-fill: -rt-text-faint;
+    -fx-font-size: 13px;
+}
+
+/* Spare parts at or below their reorder level (set by SparePartController). */
+.table-row-cell:low-stock {
+    -fx-background-color: #fffbfa;
+}
+
+.table-row-cell:low-stock:selected {
+    -fx-background-color: #e8efff;
+}
+
+/* ---------------------------------------------------------------- Status pills */
+
+.badge {
+    -fx-padding: 3 10;
+    -fx-background-radius: 999;
+    -fx-font-size: 12px;
+    -fx-font-family: "Inter SemiBold";
+}
+
+.status-received { -fx-background-color: #eff8ff; -fx-text-fill: #175cd3; }
+.status-diagnosing { -fx-background-color: #fffaeb; -fx-text-fill: #b54708; }
+.status-in-progress { -fx-background-color: #f4f3ff; -fx-text-fill: #5925dc; }
+.status-ready-for-collection { -fx-background-color: #ecfdf3; -fx-text-fill: #067647; }
+.status-collected { -fx-background-color: #f2f4f7; -fx-text-fill: #344054; }
+.status-cancelled { -fx-background-color: #fef3f2; -fx-text-fill: #b42318; }
+
+.pill-success { -fx-background-color: #ecfdf3; -fx-text-fill: #067647; }
+.pill-danger { -fx-background-color: #fef3f2; -fx-text-fill: #b42318; }
+.pill-warning { -fx-background-color: #fffaeb; -fx-text-fill: #b54708; }
+
+/* ---------------------------------------------------------------- Scroll bars */
+
+.scroll-bar {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: #d0d5dd;
+    -fx-background-radius: 8;
+    -fx-background-insets: 3;
+}
+
+.scroll-bar .thumb:hover {
+    -fx-background-color: #98a2b3;
+}
+
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.scroll-bar .increment-arrow,
+.scroll-bar .decrement-arrow {
+    -fx-shape: " ";
+    -fx-padding: 0;
+}
+
+.table-view .corner {
+    -fx-background-color: transparent;
 }
 
 /* Scrollable pages blend into the content background. */
@@ -367,11 +651,177 @@
     -fx-padding: 0;
 }
 
-/* Low-stock dashboard card when at least one part needs reordering. */
-.stat-card-warning {
-    -fx-background-color: #fdecea;
+/* ---------------------------------------------------------------- Charts */
+
+.chart {
+    -fx-padding: 4;
 }
 
-.stat-card-warning .stat-value {
-    -fx-text-fill: #c0392b;
+.chart-plot-background {
+    -fx-background-color: transparent;
+}
+
+.chart-vertical-grid-lines {
+    -fx-stroke: #eaecf0;
+}
+
+.chart-horizontal-grid-lines {
+    -fx-stroke: transparent;
+}
+
+.chart-alternative-row-fill,
+.chart-alternative-column-fill {
+    -fx-fill: transparent;
+    -fx-stroke: transparent;
+}
+
+.axis {
+    -fx-tick-label-fill: -rt-text-muted;
+    /* Chart tick labels do not inherit the page font, so set it explicitly. */
+    -fx-tick-label-font: 12px "Inter";
+}
+
+.axis-label {
+    -fx-text-fill: -rt-text-muted;
+    -fx-font-size: 12px;
+}
+
+.axis:left,
+.axis:bottom {
+    -fx-border-color: transparent;
+}
+
+.chart-vertical-zero-line,
+.chart-horizontal-zero-line {
+    -fx-stroke: #d0d5dd;
+}
+
+.chart-bar {
+    -fx-background-radius: 0 4 4 0;
+}
+
+/* Donut centre on the dashboard */
+.donut-hole {
+    -fx-fill: white;
+}
+
+.donut-total {
+    -fx-font-size: 26px;
+    -fx-font-weight: 700;
+    -fx-text-fill: -rt-text;
+}
+
+.legend-dot {
+    -fx-min-width: 10;
+    -fx-min-height: 10;
+    -fx-max-width: 10;
+    -fx-max-height: 10;
+    -fx-background-radius: 5;
+}
+
+.legend-name {
+    -fx-text-fill: #344054;
+}
+
+.legend-count {
+    -fx-font-family: "Inter SemiBold";
+    -fx-text-fill: -rt-text;
+}
+
+/* ---------------------------------------------------------------- Invoice & payment */
+
+.paid-label {
+    -fx-text-fill: #067647;
+    -fx-font-family: "Inter SemiBold";
+}
+
+.unpaid-label {
+    -fx-text-fill: #b54708;
+    -fx-font-family: "Inter SemiBold";
+}
+
+.summary-box {
+    -fx-background-color: -rt-surface-subtle;
+    -fx-background-radius: 10;
+    -fx-border-color: -rt-border;
+    -fx-border-radius: 10;
+    -fx-padding: 14;
+}
+
+.invoice-scroll,
+.invoice-scroll > .viewport {
+    -fx-background-color: #eef1f6;
+}
+
+.invoice {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-effect: dropshadow(gaussian, rgba(16, 24, 40, 0.10), 18, 0, 0, 4);
+}
+
+.invoice-brand {
+    -fx-font-size: 24px;
+    -fx-font-weight: 700;
+    -fx-text-fill: -rt-text;
+}
+
+.invoice-title {
+    -fx-font-size: 22px;
+    -fx-font-weight: 700;
+    -fx-text-fill: -rt-primary;
+}
+
+.invoice-total {
+    -fx-font-size: 15px;
+    -fx-font-weight: 700;
+    -fx-text-fill: -rt-text;
+}
+
+.invoice-footer {
+    -fx-background-color: white;
+    -fx-border-color: -rt-border transparent transparent transparent;
+}
+
+/* ---------------------------------------------------------------- Dialogs (Alert) */
+
+.dialog-pane {
+    -fx-background-color: white;
+    -fx-padding: 8;
+}
+
+.dialog-pane > .content.label {
+    -fx-font-size: 13.5px;
+    -fx-text-fill: -rt-text;
+    -fx-padding: 16 20 8 20;
+    -fx-line-spacing: 3;
+}
+
+.dialog-pane > .button-bar > .container {
+    -fx-padding: 8 12 12 12;
+}
+
+.dialog-pane .button {
+    -fx-background-color: -rt-border-strong, white;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 8, 7;
+    -fx-text-fill: #344054;
+    -fx-font-family: "Inter SemiBold";
+    -fx-padding: 8 16;
+}
+
+.dialog-pane .button:default {
+    -fx-background-color: -rt-primary;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+    -fx-text-fill: white;
+}
+
+/* ---------------------------------------------------------------- Tooltips */
+
+.tooltip {
+    -fx-background-color: #101828;
+    -fx-background-radius: 6;
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-padding: 6 10;
 }

@@ -213,10 +213,10 @@ public class InvoicePaymentController {
     private void showPaidInvoice() {
         paymentStatusLabel.setText("PAID - Invoice " + currentInvoice.getInvoiceId());
         paymentStatusLabel.getStyleClass().setAll("label", "paid-label");
-        serviceChargeField.setText(String.valueOf(currentInvoice.getServiceCharge()));
+        serviceChargeField.setText(MoneyUtil.plain(currentInvoice.getServiceCharge()));
         serviceChargeHint.setText("");
         methodCombo.setValue(currentInvoice.getPaymentMethod());
-        amountPaidField.setText(String.valueOf(currentInvoice.getAmountPaid()));
+        amountPaidField.setText(MoneyUtil.plain(currentInvoice.getAmountPaid()));
         paymentInputs.setDisable(true);
         methodInputs.setDisable(true);
         payButton.setDisable(true);
@@ -228,7 +228,7 @@ public class InvoicePaymentController {
         paymentStatusLabel.setText("Awaiting payment");
         paymentStatusLabel.getStyleClass().setAll("label", "unpaid-label");
         boolean chargeAlreadySet = currentRepair.getServiceCharge() != null;
-        serviceChargeField.setText(chargeAlreadySet ? String.valueOf(currentRepair.getServiceCharge()) : "");
+        serviceChargeField.setText(chargeAlreadySet ? MoneyUtil.plain(currentRepair.getServiceCharge()) : "");
         serviceChargeField.setEditable(!chargeAlreadySet);
         serviceChargeHint.setText(chargeAlreadySet
                 ? "Set in Repair Management." : "Not set yet - enter the final service charge.");
@@ -281,7 +281,7 @@ public class InvoicePaymentController {
         if (method == PaymentMethod.CARD && currentInvoice == null) {
             Double grandTotal = previewGrandTotal();
             if (grandTotal != null) {
-                amountPaidField.setText(String.format("%.2f", grandTotal));
+                amountPaidField.setText(MoneyUtil.plain(grandTotal));
             }
         }
     }

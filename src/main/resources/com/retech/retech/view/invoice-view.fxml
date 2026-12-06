@@ -10,12 +10,18 @@
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
 <BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.retech.retech.controller.InvoiceViewController"
-            prefWidth="680" prefHeight="760">
+            prefWidth="720" prefHeight="800">
     <center>
         <ScrollPane fitToWidth="true" styleClass="invoice-scroll">
+            <!-- StackPane centres the invoice sheet in the window. -->
+            <StackPane alignment="TOP_CENTER">
+                <padding>
+                    <Insets top="24" right="24" bottom="24" left="24"/>
+                </padding>
             <!-- Everything inside invoiceContent is what gets printed. -->
             <VBox fx:id="invoiceContent" styleClass="invoice" spacing="14" maxWidth="620">
                 <padding>
@@ -108,10 +114,11 @@
                 <Separator/>
                 <Label text="PAID IN FULL - Thank you for choosing ReTech." styleClass="hint-label"/>
             </VBox>
+            </StackPane>
         </ScrollPane>
     </center>
     <bottom>
-        <HBox spacing="10" alignment="CENTER_RIGHT">
+        <HBox spacing="10" alignment="CENTER_RIGHT" styleClass="invoice-footer">
             <padding>
                 <Insets top="10" right="16" bottom="12" left="16"/>
             </padding>
